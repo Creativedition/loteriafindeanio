@@ -1,8 +1,9 @@
 // La tabla virtual: cada celular trae la suya, con su código de 5 letras. Quien canta escribe ese código y la app vuelve a formar la misma tabla.
-import { nombre } from "./config.js?v=6";
-import { leer, guardar } from "./guardado.js?v=6";
-import { hacerTablas, codigoNuevo, codigoBueno } from "./tablas.js?v=6";
-import { FICHAS, COLORES, tono, srcFicha, fichaElegida, guardaFicha } from "./fichas.js?v=6";
+import { nombre } from "./config.js?v=7";
+import { leer, guardar } from "./guardado.js?v=7";
+import { hacerTablas, codigoNuevo, codigoBueno } from "./tablas.js?v=7";
+import { imagenGane, textoGane, compartir, bajar } from "./compartir.js?v=7";
+import { FICHAS, COLORES, tono, srcFicha, fichaElegida, guardaFicha } from "./fichas.js?v=7";
 
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
 let codigo = "", cartas = [], marcas = [], ficha = fichaElegida(), dibuja = null;
@@ -30,6 +31,13 @@ export function armarMiTabla({ imagen, puedeRevisar, revisar, recado }) {
   $("#seguro-si").onclick = () => { $("#seguro").close(); alSi?.(); };
   $("#quitar").onclick = () => pregunta("¿Quitar todas tus fichas?", "Sí, quitarlas", () => { marcas = marcas.map(() => false); guarda(); pintaTabla(); });
   $("#otra-tabla").onclick = () => pregunta("¿Cambiar de tabla? Se quitan tus fichas.", "Sí, cambiarla", () => { pon(codigoNuevo()); pintaTabla(); recado(`Tabla nueva, código ${codigo}.`); });
-  $("#grita").onclick = () => { $("#grito-codigo").textContent = codigo; $("#grito-revisar").hidden = !puedeRevisar(); $("#grito-tabla").replaceChildren(...cartas.map((n, i) => el("figure", {}, imagen(n), ...(marcas[i] ? [el("img", { className: "encima", alt: "", src: srcFicha(ficha.tipo, ficha.color) })] : [])))); $("#grito").showModal(); };
+  $("#grita").onclick = () => { $("#grito-codigo").textContent = codigo; $("#grito-revisar").hidden = !puedeRevisar(); $("#presumir").hidden = van() < 4; $("#grito-tabla").replaceChildren(...cartas.map((n, i) => el("figure", {}, imagen(n), ...(marcas[i] ? [el("img", { className: "encima", alt: "", src: srcFicha(ficha.tipo, ficha.color) })] : [])))); $("#grito").showModal(); };
+  let foto = null, vista = "", vez = 0; const listo = (si) => { $("#gane-compartir").disabled = $("#gane-bajar").disabled = !si; };
+  $("#presumir").onclick = async () => {
+    const mia = ++vez; $("#grito").close(); $("#gane-foto").hidden = true; listo(false); $("#gane-dice").hidden = false; $("#gane-dice").textContent = "Armando tu imagen…"; $("#gane").showModal();
+    try { const f = await imagenGane({ cartas, marcas, ficha: srcFicha(ficha.tipo, ficha.color), figura: (n) => imagen(n).src }); if (mia !== vez) return; foto = f; URL.revokeObjectURL(vista); vista = URL.createObjectURL(f); $("#gane-foto").src = vista; $("#gane-foto").hidden = false; $("#gane-dice").hidden = true; listo(true); }
+    catch (e) { console.warn(e); if (mia === vez) $("#gane-dice").textContent = "No se pudo armar la imagen. Cierra y vuelve a intentar."; }
+  };
+  $("#gane-compartir").onclick = () => compartir(textoGane(), foto, recado); $("#gane-bajar").onclick = () => { bajar(foto); recado("Guardé tu imagen. Búscala en Descargas."); };
   $("#grito-revisar").onclick = () => { $("#grito").close(); revisar(codigo); };
 }

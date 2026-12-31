@@ -1,6 +1,7 @@
 // Lo que se cambia seguido, en un solo lugar.
 export const APP = "Lotería fin de año";               // nombre de la app (también va en index.html y manifest.webmanifest)
 export const CREDITO = "Creado por Creativedition y Navi";
+export const DIRECCION = "creativedition.github.io/loteriafindeanio"; // sale en las hojas y en las imágenes para compartir
 export const CLAVE = "loteria-fin-de-anio";            // con esto empieza todo lo que se guarda en el celular, para no tocar otras páginas
 export const ESPERA = { inicial: 5, min: 1, max: 30 }; // segundos de silencio entre carta y carta
 export const HOJAS = { inicial: 4, min: 2, max: 50 };  // cada hoja lleva 2 tablas: mínimo 4 tablas, máximo 100

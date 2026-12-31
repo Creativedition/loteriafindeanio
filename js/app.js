@@ -1,9 +1,10 @@
-import { ESPERA, HOJAS, CARTAS, APP, nombre } from "./config.js?v=6";
-import { leer, guardar } from "./guardado.js?v=6";
-import { Partida } from "./partida.js?v=6";
-import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=6";
-import { hacerTablas, claveNueva, limpiaClave, claveBuena, codigoBueno } from "./tablas.js?v=6";
-import { armarMiTabla } from "./mitabla.js?v=6";
+import { ESPERA, HOJAS, CARTAS, APP, nombre } from "./config.js?v=7";
+import { leer, guardar } from "./guardado.js?v=7";
+import { Partida } from "./partida.js?v=7";
+import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=7";
+import { hacerTablas, claveNueva, limpiaClave, claveBuena, codigoBueno } from "./tablas.js?v=7";
+import { invitar, preparaInvitacion } from "./compartir.js?v=7";
+import { armarMiTabla } from "./mitabla.js?v=7";
 
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
 const dibujo = (n) => `cartas/${n || "dorso"}.svg${RECURSO}`, img = (n, alt = "") => el("img", { src: dibujo(n), alt, width: 500, height: 625, loading: "lazy", decoding: "async" });
@@ -73,7 +74,7 @@ $("#ver-revisa").onsubmit = (e) => {
 
 // ——— Mi tabla ———
 armarMiTabla({ imagen: (n) => img(n), puedeRevisar: () => partida.van > 0, recado, revisar: (k) => { if (partida.fase !== "fin") partida.ganaron(); pestana("cantar"); premio(); $("#r-clave").value = k; ponNumero(); abre("revisa"); $("#ver-revisa").requestSubmit(); } });
-$("#invitar").onclick = async () => { const url = location.origin + location.pathname + "#mitabla", text = `Juega ${APP} conmigo. Aquí te sale tu tabla:`; if (navigator.share) { try { await navigator.share({ title: APP, text, url }); return; } catch (e) { if (e.name === "AbortError") return; } } try { await navigator.clipboard.writeText(`${text} ${url}`); recado("Copié el enlace. Pégalo en un mensaje."); } catch { recado(url); } };
+preparaInvitacion(); $("#invitar").onclick = () => invitar(donde === "mia", recado);
 if (location.hash === "#mitabla") pestana("mia");
 
 // ——— Tablas ———
@@ -88,7 +89,7 @@ function verLote(l) { // enseña lo último que se armó
 async function armar(l) {
   if (hecho?.clave === l.clave && hecho.hojas === l.hojas) return hecho.archivo; if (trabajando) return null; trabajando = true; const b = ["#generar", "#bajar", "#mandar"].map($); b.forEach((x) => { x.disabled = true; }); $("#haciendo").hidden = false; $("#falla").hidden = true; const barra = $("#haciendo i"); barra.style.transform = "scaleX(.02)";
   try {
-    const { hacerPDF } = await import("./pdf.js?v=6"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
+    const { hacerPDF } = await import("./pdf.js?v=7"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
     await Promise.all([...new Set(t.flat())].map((n) => pide(`impresion/${n}.jpg`)));
     const datos = await hacerPDF(t, l.clave, pide, (a) => { barra.style.transform = `scaleX(${a})`; }); hecho = { ...l, archivo: new File([datos], `Loteria-${l.clave}-${l.hojas * 2}-tablas.pdf`, { type: "application/pdf" }) }; return hecho.archivo;
   } catch (e) { console.warn(e); const f = $("#falla"); f.hidden = false; f.textContent = navigator.onLine === false ? "Sin internet no pude traer las figuras. Conéctate y vuelve a intentar." : "No se pudo armar el PDF. Vuelve a intentar."; return null; }

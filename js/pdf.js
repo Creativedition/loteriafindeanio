@@ -1,8 +1,8 @@
 // Escribe el PDF directo, sin librerías: hoja carta acostada con dos tablas de 4x4.
 // Cada figura va una sola vez en el archivo aunque salga en 100 tablas; por eso 50 hojas pesan casi lo mismo que 2.
-import { APP, nombre } from "./config.js?v=6";
-import { ANCHOS } from "./anchos.js?v=6";
-const HOJA = [792, 612], ORILLA = 26, MEDIO = 34, CABEZA = 25; // puntos: 72 = 1 pulgada
+import { APP, CREDITO, DIRECCION, nombre } from "./config.js?v=7";
+import { ANCHOS } from "./anchos.js?v=7";
+const HOJA = [792, 612], ORILLA = 26, MEDIO = 34, CABEZA = 25, PIE = 12; // puntos: 72 = 1 pulgada
 const VINO = ".42 .06 .16", TINTA = ".11 .09 .2", CREMA = "1 .97 .9";
 const f = (x) => (Math.round(x * 100) / 100).toString();
 const latin = (t) => { const b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b; };
@@ -21,8 +21,8 @@ export function renglones(t, max) {
 }
 
 function tabla(cartas, x0, rotulo) {
-  const W = (HOJA[0] - 2 * ORILLA - MEDIO) / 4 / 2, arriba = HOJA[1] - ORILLA - CABEZA, H = (arriba - ORILLA) / 4, m = 2.6, aw = W - 2 * m, ah = aw * 1.25; let s = "";
-  s += `${VINO} rg ` + texto(APP, x0, arriba + 9, 16, "titulo") + `${TINTA} rg ` + texto(rotulo, x0 + 4 * W, arriba + 9, 12.5, "carta", 1);
+  const W = (HOJA[0] - 2 * ORILLA - MEDIO) / 4 / 2, arriba = HOJA[1] - ORILLA - CABEZA, base = ORILLA + PIE, H = (arriba - base) / 4, m = 2.6, aw = W - 2 * m, ah = aw * 1.25; let s = "";
+  s += `${VINO} rg ` + texto(APP, x0, arriba + 9, 16, "titulo") + `${TINTA} rg ` + texto(rotulo, x0 + 4 * W, arriba + 9, 12.5, "carta", 1) + texto(`${DIRECCION} · ${CREDITO}`, x0 + 2 * W, ORILLA, 8.5, "carta", .5);
   cartas.forEach((n, i) => {
     const x = x0 + (i % 4) * W, y = arriba - ((i >> 2) + 1) * H, ay = y + H - m - ah;
     s += `q ${f(aw)} 0 0 ${f(ah)} ${f(x + m)} ${f(ay)} cm /C${n} Do Q\n`;
@@ -30,8 +30,8 @@ function tabla(cartas, x0, rotulo) {
     const q = renglones(nombre(n), W - 6), alto = ay - y, cap = q.tam * .7, paso = q.tam * .92, y1 = y + (alto + cap + (q.r.length - 1) * paso) / 2 - cap - .2;
     s += `${TINTA} rg `; q.r.forEach((t, k) => { s += texto(t, x + W / 2, y1 - k * paso, q.tam, "carta", .5); });
   });
-  s += `${VINO} RG .8 w `; for (let i = 1; i < 4; i++) s += `${f(x0 + i * W)} ${f(ORILLA)} m ${f(x0 + i * W)} ${f(arriba)} l ${f(x0)} ${f(ORILLA + i * H)} m ${f(x0 + 4 * W)} ${f(ORILLA + i * H)} l `;
-  return s + `S 1.8 w ${f(x0)} ${f(ORILLA)} ${f(4 * W)} ${f(4 * H)} re S\n`;
+  s += `${VINO} RG .8 w `; for (let i = 1; i < 4; i++) s += `${f(x0 + i * W)} ${f(base)} m ${f(x0 + i * W)} ${f(arriba)} l ${f(x0)} ${f(base + i * H)} m ${f(x0 + 4 * W)} ${f(base + i * H)} l `;
+  return s + `S 1.8 w ${f(x0)} ${f(base)} ${f(4 * W)} ${f(4 * H)} re S\n`;
 }
 
 /** tablas: listas de 16 números. pide(ruta) devuelve los bytes de un archivo de la app. avisa(0..1) */

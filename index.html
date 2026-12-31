@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#5c0f24">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lotería fin de año">
-<meta property="og:description" content="54 cartas, gritón y tablas para imprimir. ¡Arma la tuya!">
-<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=6">
+<meta property="og:description" content="Juega en tu celular o imprime tus tablas. Creado por Creativedition y Navi.">
+<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=7">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icono-192.png?v=6"><link rel="apple-touch-icon" href="icono-192.png?v=6">
+<link rel="icon" href="icono-192.png?v=7"><link rel="apple-touch-icon" href="icono-192.png?v=7">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/estilos.css?v=6">
+<link rel="stylesheet" href="css/estilos.css?v=7">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -27,7 +27,7 @@
 </svg>
 <header id="arriba">
   <h1>Lotería <span>fin de año</span></h1>
-  <button id="abre-ajustes" class="chico"><svg><use href="#i-ajustes"/></svg>Ajustes</button>
+  <div class="chicos"><button id="invitar" class="chico"><svg><use href="#i-compartir"/></svg>Compartir</button><button id="abre-ajustes" class="chico"><svg><use href="#i-ajustes"/></svg>Ajustes</button></div>
   <nav role="tablist" aria-label="Partes de la lotería"><button role="tab" id="t-cantar" aria-controls="cantar" aria-selected="true">Cantar</button><button role="tab" id="t-mia" aria-controls="mia" aria-selected="false">Mi tabla</button><button role="tab" id="t-tablas" aria-controls="tablas" aria-selected="false">Imprimir</button></nav>
 </header>
 
@@ -48,7 +48,7 @@
   <p class="mia-arriba"><span>Código <b id="mia-codigo"></b></span><span id="mia-van"></span></p>
   <div id="mia-tabla"></div>
   <div class="mandos"><button id="grita" class="fuerte">¡Lotería!</button><button id="elegir-ficha" class="crema"><img id="mi-ficha" alt="" width="40" height="40">Cambiar ficha</button></div>
-  <div class="abajo"><button id="otra-tabla" class="enlace">Otra tabla</button><button id="quitar" class="enlace">Quitar fichas</button><button id="invitar" class="enlace">Invitar</button></div>
+  <div class="abajo"><button id="otra-tabla" class="enlace">Otra tabla</button><button id="quitar" class="enlace">Quitar fichas</button></div>
 </main>
 
 <main id="tablas" role="tabpanel" aria-labelledby="t-tablas" hidden>
@@ -69,6 +69,8 @@
     <div id="muestra" aria-label="Así sale la primera hoja"></div>
   </section>
 </main>
+
+<footer>Creado por <b>Creativedition</b> y Navi</footer>
 
 <dialog id="premio" aria-labelledby="premio-t">
   <button class="cerrar" data-cierra aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button>
@@ -92,7 +94,14 @@
   <p>Dile tu código a quien canta, para que revise tu tabla.</p>
   <p id="grito-codigo"></p>
   <div id="grito-tabla" class="tabla"></div>
-  <div class="inst-acc"><button id="grito-revisar" class="fuerte">Revisar aquí</button><button data-cierra class="suave">Seguir jugando</button></div>
+  <div class="inst-acc"><button id="grito-revisar" class="fuerte">Revisar aquí</button><button id="presumir" class="suave">Presumir que gané</button><button data-cierra class="suave">Seguir jugando</button></div>
+</dialog>
+
+<dialog id="gane" class="inst" aria-labelledby="gane-t">
+  <h2 id="gane-t">Presume tu tabla</h2>
+  <p id="gane-dice" role="status"></p>
+  <img id="gane-foto" alt="Tu tabla con el letrero Gané la lotería" width="1080" height="1350" hidden>
+  <div class="inst-acc"><button id="gane-compartir" class="fuerte" disabled><svg><use href="#i-compartir"/></svg>Compartir</button><button id="gane-bajar" class="suave" disabled><svg><use href="#i-bajar"/></svg>Guardar</button><button data-cierra class="suave">Cerrar</button></div>
 </dialog>
 
 <dialog id="seguro" class="inst" aria-labelledby="seguro-t"><h3 id="seguro-t"></h3><div class="inst-acc"><button id="seguro-si" class="fuerte"></button><button data-cierra class="suave">No, dejarla así</button></div></dialog>
@@ -109,12 +118,12 @@
   <p id="hay-nueva" class="inst-nota" role="status"></p>
   <p id="sin-red" class="inst-nota"></p>
   <div class="inst-acc"><button id="actualizar" class="fuerte" hidden>Actualizar</button><button class="suave" data-instalar hidden>Instalar la app</button><button data-cierra class="suave">Cerrar</button></div>
-  <p class="inst-nota">Creado por Creativedition y Navi. La voz de la app está hecha por computadora.</p>
+  <p class="inst-nota">La voz de la app está hecha por computadora.</p>
 </dialog>
 <div id="recado" role="status"></div>
 <noscript>Para jugar hay que tener JavaScript encendido.</noscript>
 <script>window.INSTALAR = { nombre: "Lotería fin de año", icono: "Lotería" };</script>
-<script defer src="js/instalar.js?v=6"></script>
-<script type="module" src="js/app.js?v=6"></script>
+<script defer src="js/instalar.js?v=7"></script>
+<script type="module" src="js/app.js?v=7"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // Las fichas para apuntar: 12 diseños por 11 colores. Cada una es un dibujo de 100 x 100 hecho al momento.
-import { leer, guardar } from "./guardado.js?v=6";
+import { leer, guardar } from "./guardado.js?v=7";
 export const COLORES = { natural: ["Natural", ""], rojo: ["Rojo", "#d92b3a"], naranja: ["Naranja", "#f07f22"], amarillo: ["Amarillo", "#f6c62c"], verde: ["Verde", "#2f9d52"], turquesa: ["Turquesa", "#1fb0b4"], azul: ["Azul", "#2c62cf"], morado: ["Morado", "#7d3fc0"], rosa: ["Rosa", "#ee5f9b"], blanco: ["Blanco", "#eef0f4"], negro: ["Negro", "#34343f"] };
 const num = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mezcla = (a, b, t) => { const x = num(a), y = num(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
 const claro = (h) => { const [r, g, b] = num(h); return r * .299 + g * .587 + b * .114 > 165; };
@@ -26,7 +26,7 @@ export const FICHAS = Object.fromEntries(Object.entries(D).map(([k, v]) => [k, v
 export const tono = (tipo, color) => COLORES[color][1] || D[tipo][1];
 export function dibujoFicha(tipo, color) {
   const b = tono(tipo, color), a = mezcla(b, "#ffffff", claro(b) ? .6 : .42), d = mezcla(b, "#1d1733", claro(b) ? .3 : .38), m = mezcla(b, "#120c22", claro(b) ? .52 : .66);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient></defs>${D[tipo][2]({ a, b, d, m, f: color === "blanco" ? "#b3243a" : "#fff6e4" })}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="260" height="260"><defs><radialGradient id="g" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient></defs>${D[tipo][2]({ a, b, d, m, f: color === "blanco" ? "#b3243a" : "#fff6e4" })}</svg>`;
 }
 const hechas = new Map(); export const srcFicha = (t, k) => { const q = t + k; if (!hechas.has(q)) hechas.set(q, "data:image/svg+xml," + encodeURIComponent(dibujoFicha(t, k))); return hechas.get(q); };
 export function fichaElegida() { const f = leer("ficha") || {}; return { tipo: D[f.tipo] ? f.tipo : "frijol", color: COLORES[f.color] ? f.color : "natural" }; }
