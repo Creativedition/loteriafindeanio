@@ -93,5 +93,5 @@ form { display: grid; gap: .8rem; } .campos { display: flex; gap: .5rem; align-i
 .una[hidden], #grita[hidden] { display: none !important; }
 /* dos tablas: cartas más bajitas para que quepan las dos en la pantalla y se toquen bien */
 .dos .mia-arriba, .dos .mia-tabla { width: min(100%, 460px); } .dos .mia-arriba { align-items: center; gap: .6rem; } .dos .mia-arriba span:nth-child(2) { margin-left: auto; } .dos .grita { display: block; min-height: 42px; padding: 0 .9rem; font-size: 1.1rem; border-radius: 10px; } .grita.llena { box-shadow: 0 0 0 4px rgba(255,185,46,.4); }
-.dos .mia-tabla { grid-auto-rows: clamp(54px, calc((100dvh - 176px) / 8), 118px); padding: 5px; } .dos .casilla > img:first-child { height: calc(100% - 1.1rem); aspect-ratio: auto; object-fit: cover; object-position: 50% 52%; }
+.dos .mia-tabla { grid-auto-rows: clamp(54px, calc((100dvh - 176px) / 8), 118px); padding: 5px; } .dos .casilla > img:first-child { position: absolute; left: 0; top: 0; height: calc(100% - 1.1rem); aspect-ratio: auto; object-fit: cover; object-position: 50% 52%; }
 .dos .casilla span { font-size: clamp(.66rem, 3.2cqw, .95rem); padding: .16em .1em .2em; } .dos .puesta { left: 0; right: 0; top: 3%; margin-inline: auto; width: auto; height: 78%; } #mias { scroll-margin-top: 6px; }
