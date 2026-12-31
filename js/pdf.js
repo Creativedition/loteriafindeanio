@@ -1,7 +1,7 @@
 // Escribe el PDF directo, sin librerías: hoja carta acostada con dos tablas de 4x4.
 // Cada figura va una sola vez en el archivo aunque salga en 100 tablas; por eso 50 hojas pesan casi lo mismo que 2.
-import { APP, CREDITO, DIRECCION, nombre } from "./config.js?v=14";
-import { ANCHOS } from "./anchos.js?v=14";
+import { APP, CREDITO, DIRECCION, nombre } from "./config.js?v=15";
+import { ANCHOS } from "./anchos.js?v=15";
 const HOJA = [792, 612], ORILLA = 26, MEDIO = 34, CABEZA = 25, PIE = 12; // puntos: 72 = 1 pulgada
 const VINO = ".42 .06 .16", TINTA = ".11 .09 .2", CREMA = "1 .97 .9";
 const f = (x) => (Math.round(x * 100) / 100).toString();
