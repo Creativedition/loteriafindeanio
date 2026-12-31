@@ -3,7 +3,8 @@
 Página web para jugar lotería con 54 cartas de fin de año. Creado por Creativedition y Navi.
 
 - **Cantar:** revuelve las 54 cartas y las dice una por una, con los segundos de silencio que se elijan. Tiene Iniciar, Pausa y ¡Ya ganaron!, que enseña las que faltaron y revisa la tabla ganadora con su clave.
-- **Tablas:** arma de 2 a 50 hojas carta (4 a 100 tablas de 4x4), sin figuras repetidas en la tabla ni tablas iguales, en un PDF listo para imprimir.
+- **Mi tabla:** tabla virtual con su propio código de 5 letras, 12 fichas para apuntar en 11 colores (`js/fichas.js`) y botón ¡Lotería!, que enseña el código para que quien canta la revise.
+- **Imprimir:** arma de 2 a 50 hojas carta (4 a 100 tablas de 4x4), sin figuras repetidas en la tabla ni tablas iguales, en un PDF listo para imprimir.
 - No pide registro ni tiene servidor. La partida y las últimas tablas se guardan en el celular de cada quien. Funciona sin internet después de abrirla una vez.
 - Es una página sin paso de compilación: basta con servir esta carpeta.
 - Nombre, crédito, lista de cartas y límites: `js/config.js`. Partida: `js/partida.js`. Voz: `js/voz.js`. PDF: `js/pdf.js`.

@@ -1,11 +1,14 @@
 // Arma las tablas. Con la misma clave (4 letras) salen siempre las mismas, así la app puede revisar una tabla ya impresa.
-import { CARTAS } from "./config.js?v=5";
+import { CARTAS } from "./config.js?v=6";
 const LETRAS = "ACDEFGHJKMNPRTUVWXY3479"; // sin las que se confunden: O 0, I 1 L, S 5, B 8, Z 2, Q 6
 export const TOPE = 100, IGUALES = 9; // dos tablas comparten a lo mucho 9 de sus 16 figuras
 
-export function claveNueva() { const a = crypto.getRandomValues(new Uint32Array(4)); return Array.from(a, (x) => LETRAS[x % LETRAS.length]).join(""); }
-export const limpiaClave = (t) => String(t).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4);
-export const claveBuena = (t) => t.length === 4 && [...t].every((x) => LETRAS.includes(x));
+// La clave de un juego impreso tiene 4 letras; el código de una tabla virtual tiene 5. Así nunca se confunden.
+const sorteo = (n) => Array.from(crypto.getRandomValues(new Uint32Array(n)), (x) => LETRAS[x % LETRAS.length]).join("");
+export const claveNueva = () => sorteo(4), codigoNuevo = () => sorteo(5);
+export const limpiaClave = (t) => String(t).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5);
+const buenas = (t, n) => typeof t === "string" && t.length === n && [...t].every((x) => LETRAS.includes(x));
+export const claveBuena = (t) => buenas(t, 4), codigoBueno = (t) => buenas(t, 5);
 
 function azar(clave) { // mismo sorteo en cualquier celular
   let s = 2166136261; for (const x of clave) s = Math.imul(s ^ x.charCodeAt(0), 16777619);

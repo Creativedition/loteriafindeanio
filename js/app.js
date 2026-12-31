@@ -1,8 +1,9 @@
-import { ESPERA, HOJAS, CARTAS, APP, nombre } from "./config.js?v=5";
-import { leer, guardar } from "./guardado.js?v=5";
-import { Partida } from "./partida.js?v=5";
-import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=5";
-import { hacerTablas, claveNueva, limpiaClave, claveBuena } from "./tablas.js?v=5";
+import { ESPERA, HOJAS, CARTAS, APP, nombre } from "./config.js?v=6";
+import { leer, guardar } from "./guardado.js?v=6";
+import { Partida } from "./partida.js?v=6";
+import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=6";
+import { hacerTablas, claveNueva, limpiaClave, claveBuena, codigoBueno } from "./tablas.js?v=6";
+import { armarMiTabla } from "./mitabla.js?v=6";
 
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
 const dibujo = (n) => `cartas/${n || "dorso"}.svg${RECURSO}`, img = (n, alt = "") => el("img", { src: dibujo(n), alt, width: 500, height: 625, loading: "lazy", decoding: "async" });
@@ -11,8 +12,9 @@ let borraRecado; function recado(t) { const r = $("#recado"); (document.querySel
 document.querySelectorAll("dialog").forEach((d) => { d.addEventListener("click", (e) => { if (e.target.closest("[data-cierra]") || (e.target === d && d.id !== "premio")) d.close(); }); });
 
 // ——— Pestañas ———
-function pestana(k) { for (const x of ["cantar", "tablas"]) { $("#" + x).hidden = x !== k; $("#t-" + x).setAttribute("aria-selected", x === k); } scrollTo(0, 0); if (k === "tablas") partida.pausa(); }
-$("#t-cantar").onclick = () => pestana("cantar"); $("#t-tablas").onclick = () => pestana("tablas");
+let donde = "cantar";
+function pestana(k) { donde = k; for (const x of ["cantar", "mia", "tablas"]) { $("#" + x).hidden = x !== k; $("#t-" + x).setAttribute("aria-selected", x === k); } scrollTo(0, 0); if (k === "tablas") partida.pausa(); despierta(); }
+$("#t-cantar").onclick = () => pestana("cantar"); $("#t-tablas").onclick = () => pestana("tablas"); $("#t-mia").onclick = () => pestana("mia"); $("#cantando").onclick = () => pestana("cantar");
 
 // ——— Cantar ———
 let puesta = -1, candado = null;
@@ -29,7 +31,8 @@ function pintar() {
   const b = $("#corre"), t = p.corre ? "Pausa" : empezo ? "Seguir" : "Iniciar"; b.hidden = p.fase === "fin"; b.querySelector("span").textContent = t; b.querySelector("use").setAttribute("href", p.corre ? "#i-pausa" : "#i-inicio");
   $("#ganaron").hidden = !empezo; $("#ganaron").textContent = p.fase === "gano" ? "Ver lo que faltó" : p.fase === "fin" ? "Ver las cartas" : "¡Ya ganaron!"; $("#de-nuevo").hidden = !empezo || p.corre;
   document.querySelectorAll("[data-espera]").forEach((q) => { q.querySelector("b").textContent = segundos(p.espera); q.querySelector("[data-menos]").disabled = p.espera <= ESPERA.min; q.querySelector("[data-mas]").disabled = p.espera >= ESPERA.max; });
-  despierta(p.corre); if (p.corre) requestAnimationFrame(barra); else ponBarra();
+  $("#cantando").hidden = !p.corre; $("#cantando b").textContent = n ? `Cantando: ${n}. ${nombre(n)}` : ""; // quien canta también puede jugar en este celular
+  despierta(); if (p.corre) requestAnimationFrame(barra); else ponBarra();
 }
 const ponBarra = () => { $("#avance i").style.transform = `scaleX(${partida.avance})`; }; let andando = false;
 function barra() { if (andando) return; andando = true; const paso = () => { ponBarra(); if (partida.corre) requestAnimationFrame(paso); else andando = false; }; paso(); }
@@ -39,9 +42,14 @@ $("#ganaron").onclick = () => { if (partida.fase !== "fin") partida.ganaron(); p
 const otra = () => { $("#premio").close(); partida.nueva(); }; $("#de-nuevo").onclick = otra; $("#otra").onclick = otra;
 document.querySelectorAll("[data-espera]").forEach((q) => { q.querySelector("[data-menos]").onclick = () => partida.ponEspera(partida.espera - 1); q.querySelector("[data-mas]").onclick = () => partida.ponEspera(partida.espera + 1); });
 
-// pantalla prendida mientras canta; si salen de la página se pausa para que nadie pierda cartas
-async function despierta(si) { try { if (si && !candado && !document.hidden) { candado = navigator.wakeLock ? await navigator.wakeLock.request("screen") : null; candado?.addEventListener("release", () => { candado = null; }); if (!partida.corre) { candado?.release(); } } else if (!si && candado) { const c = candado; candado = null; await c.release(); } } catch { candado = null; } }
-document.addEventListener("visibilitychange", () => { if (document.hidden && partida.corre) { partida.pausa(); recado("Quedó en pausa porque saliste de la página."); } }); addEventListener("pagehide", () => partida.pausa());
+// pantalla prendida mientras canta o mientras juegan con su tabla; si salen de la página se pausa para que nadie pierda cartas
+let pidiendo = false;
+async function despierta() {
+  const si = () => !document.hidden && (partida.corre || donde === "mia");
+  try { if (si() && !candado && !pidiendo && navigator.wakeLock) { pidiendo = true; const c = await navigator.wakeLock.request("screen"); c.addEventListener("release", () => { if (candado === c) candado = null; }); candado = c; } } catch {} finally { pidiendo = false; }
+  if (!si() && candado) { const c = candado; candado = null; c.release().catch(() => {}); }
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && partida.corre) { partida.pausa(); recado("Quedó en pausa porque saliste de la página."); } despierta(); }); addEventListener("pagehide", () => partida.pausa());
 
 // ——— Ya ganaron ———
 const vistas = (l) => el("div", { className: "varias" }, ...l.map((n) => el("figure", {}, img(n), el("figcaption", { textContent: `${n}. ${nombre(n)}` }))));
@@ -49,18 +57,24 @@ function abre(k) { for (const b of document.querySelectorAll("[data-ver]")) { co
 function premio() {
   const s = partida.van, f = 54 - s; $("#premio-t").textContent = partida.fase === "fin" ? "Se acabaron" : "¡Lotería!"; $("#premio-n").textContent = f ? `Salieron ${cuantas(s, "carta", "cartas")} y faltaron ${f}.` : "Salieron las 54 cartas.";
   $('[data-ver="faltan"]').textContent = `Mostrar las que faltaron (${f})`; $('[data-ver="faltan"]').hidden = !f; $('[data-ver="salieron"]').textContent = `Ver las que salieron (${s})`; $("#seguir").hidden = partida.fase === "fin";
-  for (const v of ["faltan", "salieron", "revisa"]) $("#ver-" + v).hidden = true; document.querySelectorAll("[data-ver]").forEach((b) => b.setAttribute("aria-expanded", false)); $("#r-dice").textContent = ""; $("#r-tabla").replaceChildren(); $("#r-numero").value = ""; $("#r-clave").value = leer("lote")?.clave || $("#r-clave").value; if (!$("#premio").open) $("#premio").showModal(); $("#premio").scrollTop = 0;
+  for (const v of ["faltan", "salieron", "revisa"]) $("#ver-" + v).hidden = true; document.querySelectorAll("[data-ver]").forEach((b) => b.setAttribute("aria-expanded", false)); $("#r-dice").textContent = ""; $("#r-tabla").replaceChildren(); $("#r-numero").value = ""; $("#r-clave").value = leer("lote")?.clave || ""; ponNumero(); if (!$("#premio").open) $("#premio").showModal(); $("#premio").scrollTop = 0;
 }
 document.querySelectorAll("[data-ver]").forEach((b) => { b.onclick = () => abre(b.dataset.ver); });
 $("#seguir").onclick = () => { $("#premio").close(); partida.sigue(); };
+const esVirtual = () => limpiaClave($("#r-clave").value).length === 5, ponNumero = () => { $("#r-num").hidden = esVirtual(); }; $("#r-clave").oninput = ponNumero; $("#r-clave").onfocus = (e) => e.target.select();
 $("#ver-revisa").onsubmit = (e) => {
-  e.preventDefault(); const k = limpiaClave($("#r-clave").value), n = +$("#r-numero").value, d = $("#r-dice"); $("#r-tabla").replaceChildren();
-  if (!claveBuena(k)) { d.textContent = "Esa clave no existe. Son 4 letras o números, como K7P3."; return; } if (!(Number.isInteger(n) && n >= 1 && n <= 100)) { d.textContent = "El número va del 1 al 100."; return; }
+  e.preventDefault(); const k = limpiaClave($("#r-clave").value), virtual = esVirtual(), n = virtual ? 1 : +$("#r-numero").value, d = $("#r-dice"); $("#r-tabla").replaceChildren();
+  if (!(virtual ? codigoBueno(k) : claveBuena(k))) { d.textContent = "Ese código no existe. Revisa las letras."; return; } if (!(Number.isInteger(n) && n >= 1 && n <= 100)) { d.textContent = "El número va del 1 al 100."; return; }
   const t = hacerTablas(k, n)[n - 1], s = new Set(partida.salieron), si = t.map((x) => s.has(x)), hay = si.filter(Boolean).length, lin = (l) => l.every((i) => si[i]), q = [0, 1, 2, 3];
   const filas = q.filter((f) => lin(q.map((c) => f * 4 + c))).length + q.filter((c) => lin(q.map((f) => f * 4 + c))).length + (lin([0, 5, 10, 15]) ? 1 : 0) + (lin([3, 6, 9, 12]) ? 1 : 0), trae = []; if (filas) trae.push(cuantas(filas, "línea", "líneas")); if (lin([0, 3, 12, 15])) trae.push("las 4 esquinas"); if (lin([5, 6, 9, 10])) trae.push("el centro");
   d.textContent = hay === 16 ? "¡Tabla llena! Sí salieron las 16." : `Salieron ${hay} de sus 16.${trae.length ? ` Completó ${trae.join(" y ")}.` : " Todavía no completa ninguna línea."}`;
   $("#r-tabla").replaceChildren(...t.map((x, i) => el("figure", { className: si[i] ? "si" : "no" }, img(x, nombre(x)), el("figcaption", { textContent: si[i] ? "Salió" : "No ha salido" })))); document.activeElement?.blur(); d.scrollIntoView({ block: "start", behavior: "smooth" });
 };
+
+// ——— Mi tabla ———
+armarMiTabla({ imagen: (n) => img(n), puedeRevisar: () => partida.van > 0, recado, revisar: (k) => { if (partida.fase !== "fin") partida.ganaron(); pestana("cantar"); premio(); $("#r-clave").value = k; ponNumero(); abre("revisa"); $("#ver-revisa").requestSubmit(); } });
+$("#invitar").onclick = async () => { const url = location.origin + location.pathname + "#mitabla", text = `Juega ${APP} conmigo. Aquí te sale tu tabla:`; if (navigator.share) { try { await navigator.share({ title: APP, text, url }); return; } catch (e) { if (e.name === "AbortError") return; } } try { await navigator.clipboard.writeText(`${text} ${url}`); recado("Copié el enlace. Pégalo en un mensaje."); } catch { recado(url); } };
+if (location.hash === "#mitabla") pestana("mia");
 
 // ——— Tablas ———
 let hojas = Math.min(HOJAS.max, Math.max(HOJAS.min, leer("hojas") || HOJAS.inicial)), hecho = null, trabajando = false; const rango = $("#cuantas"); rango.min = HOJAS.min; rango.max = HOJAS.max;
@@ -74,7 +88,7 @@ function verLote(l) { // enseña lo último que se armó
 async function armar(l) {
   if (hecho?.clave === l.clave && hecho.hojas === l.hojas) return hecho.archivo; if (trabajando) return null; trabajando = true; const b = ["#generar", "#bajar", "#mandar"].map($); b.forEach((x) => { x.disabled = true; }); $("#haciendo").hidden = false; $("#falla").hidden = true; const barra = $("#haciendo i"); barra.style.transform = "scaleX(.02)";
   try {
-    const { hacerPDF } = await import("./pdf.js?v=5"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
+    const { hacerPDF } = await import("./pdf.js?v=6"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
     await Promise.all([...new Set(t.flat())].map((n) => pide(`impresion/${n}.jpg`)));
     const datos = await hacerPDF(t, l.clave, pide, (a) => { barra.style.transform = `scaleX(${a})`; }); hecho = { ...l, archivo: new File([datos], `Loteria-${l.clave}-${l.hojas * 2}-tablas.pdf`, { type: "application/pdf" }) }; return hecho.archivo;
   } catch (e) { console.warn(e); const f = $("#falla"); f.hidden = false; f.textContent = navigator.onLine === false ? "Sin internet no pude traer las figuras. Conéctate y vuelve a intentar." : "No se pudo armar el PDF. Vuelve a intentar."; return null; }

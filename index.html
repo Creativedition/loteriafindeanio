@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotería fin de año</title>
-<meta name="description" content="Canta las 54 cartas de fin de año y arma tablas para imprimir.">
+<meta name="description" content="Canta las 54 cartas de fin de año, juega con tabla virtual o arma tablas para imprimir.">
 <meta name="theme-color" content="#5c0f24">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lotería fin de año">
 <meta property="og:description" content="54 cartas, gritón y tablas para imprimir. ¡Arma la tuya!">
-<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=5">
+<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=6">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icono-192.png?v=5"><link rel="apple-touch-icon" href="icono-192.png?v=5">
+<link rel="icon" href="icono-192.png?v=6"><link rel="apple-touch-icon" href="icono-192.png?v=6">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/estilos.css?v=5">
+<link rel="stylesheet" href="css/estilos.css?v=6">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,7 +28,7 @@
 <header id="arriba">
   <h1>Lotería <span>fin de año</span></h1>
   <button id="abre-ajustes" class="chico"><svg><use href="#i-ajustes"/></svg>Ajustes</button>
-  <nav role="tablist" aria-label="Partes de la lotería"><button role="tab" id="t-cantar" aria-controls="cantar" aria-selected="true">Cantar</button><button role="tab" id="t-tablas" aria-controls="tablas" aria-selected="false">Tablas</button></nav>
+  <nav role="tablist" aria-label="Partes de la lotería"><button role="tab" id="t-cantar" aria-controls="cantar" aria-selected="true">Cantar</button><button role="tab" id="t-mia" aria-controls="mia" aria-selected="false">Mi tabla</button><button role="tab" id="t-tablas" aria-controls="tablas" aria-selected="false">Imprimir</button></nav>
 </header>
 
 <main id="cantar" role="tabpanel" aria-labelledby="t-cantar">
@@ -41,6 +41,14 @@
     <button id="ganaron" class="crema" hidden>¡Ya ganaron!</button>
   </div>
   <div class="abajo"><div class="pasos" data-espera><button data-menos aria-label="Menos tiempo">−</button><p><b></b> entre cartas</p><button data-mas aria-label="Más tiempo">+</button></div><button id="de-nuevo" class="enlace" hidden>Otra partida</button></div>
+</main>
+
+<main id="mia" role="tabpanel" aria-labelledby="t-mia" hidden>
+  <button id="cantando" hidden><b></b><span>Ver</span></button>
+  <p class="mia-arriba"><span>Código <b id="mia-codigo"></b></span><span id="mia-van"></span></p>
+  <div id="mia-tabla"></div>
+  <div class="mandos"><button id="grita" class="fuerte">¡Lotería!</button><button id="elegir-ficha" class="crema"><img id="mi-ficha" alt="" width="40" height="40">Cambiar ficha</button></div>
+  <div class="abajo"><button id="otra-tabla" class="enlace">Otra tabla</button><button id="quitar" class="enlace">Quitar fichas</button><button id="invitar" class="enlace">Invitar</button></div>
 </main>
 
 <main id="tablas" role="tabpanel" aria-labelledby="t-tablas" hidden>
@@ -68,9 +76,26 @@
   <p id="premio-n"></p>
   <div class="fila" id="premio-ver"><button class="fuerte" data-ver="faltan" aria-expanded="false"></button><button class="suave" data-ver="salieron" aria-expanded="false"></button><button class="suave" data-ver="revisa" aria-expanded="false">Revisar la tabla ganadora</button></div>
   <div id="ver-faltan" hidden></div><div id="ver-salieron" hidden></div>
-  <form id="ver-revisa" hidden><p>Escribe lo que dice la tabla en la esquina, por ejemplo <b>K7P3 · 12</b>.</p><div class="campos"><label>Clave<input id="r-clave" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="next"></label><label>Número<input id="r-numero" type="number" inputmode="numeric" min="1" max="100" enterkeyhint="go"></label><button class="fuerte">Revisar</button></div><p id="r-dice" role="status"></p><div id="r-tabla" class="tabla"></div></form>
+  <form id="ver-revisa" hidden><p>Si es impresa, escribe su clave y su número, como <b>K7P3 · 12</b>. Si es virtual, solo su código de 5 letras.</p><div class="campos"><label>Clave o código<input id="r-clave" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="next"></label><label id="r-num">Número<input id="r-numero" type="number" inputmode="numeric" min="1" max="100" enterkeyhint="go"></label><button class="fuerte">Revisar</button></div><p id="r-dice" role="status"></p><div id="r-tabla" class="tabla"></div></form>
   <div class="fila final"><button id="seguir" class="suave">Seguir esta partida</button><button id="otra" class="suave">Empezar otra partida</button></div>
 </dialog>
+
+<dialog id="fichas" class="inst" aria-labelledby="fichas-t">
+  <h2 id="fichas-t">Elige tu ficha</h2>
+  <h3>Diseño</h3><div id="disenos"></div>
+  <h3>Color</h3><div id="colores"></div>
+  <div class="inst-acc"><button data-cierra class="fuerte">Listo</button></div>
+</dialog>
+
+<dialog id="grito" class="inst" aria-labelledby="grito-t">
+  <h2 id="grito-t">¡Lotería!</h2>
+  <p>Dile tu código a quien canta, para que revise tu tabla.</p>
+  <p id="grito-codigo"></p>
+  <div id="grito-tabla" class="tabla"></div>
+  <div class="inst-acc"><button id="grito-revisar" class="fuerte">Revisar aquí</button><button data-cierra class="suave">Seguir jugando</button></div>
+</dialog>
+
+<dialog id="seguro" class="inst" aria-labelledby="seguro-t"><h3 id="seguro-t"></h3><div class="inst-acc"><button id="seguro-si" class="fuerte"></button><button data-cierra class="suave">No, dejarla así</button></div></dialog>
 
 <dialog id="ajustes" class="inst" aria-labelledby="ajustes-t">
   <h2 id="ajustes-t">Ajustes</h2>
@@ -89,7 +114,7 @@
 <div id="recado" role="status"></div>
 <noscript>Para jugar hay que tener JavaScript encendido.</noscript>
 <script>window.INSTALAR = { nombre: "Lotería fin de año", icono: "Lotería" };</script>
-<script defer src="js/instalar.js?v=5"></script>
-<script type="module" src="js/app.js?v=5"></script>
+<script defer src="js/instalar.js?v=6"></script>
+<script type="module" src="js/app.js?v=6"></script>
 </body>
 </html>
