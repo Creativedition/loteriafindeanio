@@ -2,7 +2,7 @@
 // La página se pide siempre nueva a internet (la copia es para cuando no hay). Figuras, voces y letras cambian casi nunca: salen de la copia.
 // Las otras apps de este sitio comparten el mismo almacén: aquí solo se tocan las copias que empiezan con PREFIJO.
 const PREFIJO = "loteria-fin-de-anio-";
-const CACHE = PREFIJO + "pagina-10"; // súbelo junto con los ?v= de index.html
+const CACHE = PREFIJO + "pagina-11"; // súbelo junto con los ?v= de index.html
 const R = "1", COSAS = PREFIJO + "cosas-" + R; // súbelo junto con RECURSO de js/voz.js
 const V = "?v=" + CACHE.split("-").pop(), nums = Array.from({ length: 54 }, (_, i) => i + 1);
 const PAGINA = ["./", "./manifest.webmanifest", "./icono-192.png" + V, "./invitacion.jpg" + V, "./css/estilos.css" + V, ...["app", "config", "guardado", "voz", "partida", "tablas", "fichas", "mitabla", "compartir", "pdf", "anchos", "instalar"].map((x) => `./js/${x}.js${V}`), ...["barlow600.woff2", "barlow700.woff2", "limelight.woff2"].map((x) => "./fuentes/" + x)];

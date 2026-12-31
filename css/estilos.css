@@ -87,3 +87,4 @@ form { display: grid; gap: .8rem; } .campos { display: flex; gap: .5rem; align-i
 #r-gano { display: grid; gap: .7rem; margin-block: .7rem; } #r-pase b { display: block; font-size: 2.8rem; line-height: 1.1; letter-spacing: .12em; color: #ffb92e; }
 #pase { margin-block: .8rem; } #pase > div { display: flex; gap: .6rem; margin-top: .5rem; } #pase input { flex: 1; min-width: 0; font: inherit; font-size: 1.5rem; font-weight: 700; letter-spacing: .15em; text-align: center; border: 0; border-radius: 12px; padding: .4rem; background: var(--papel); color: #1d1733; } #pase-dice:empty { display: none; }
 #r-gano[hidden], #r-pase[hidden], #pase[hidden], #presumir[hidden] { display: none; }
+#grito-t:focus { outline: none; }
