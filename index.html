@@ -9,12 +9,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lotería fin de año">
 <meta property="og:description" content="Juega en tu celular o imprime tus tablas. Creado por Creativedition y Navi.">
-<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=12">
+<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=13">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icono-192.png?v=12"><link rel="apple-touch-icon" href="icono-192.png?v=12">
+<link rel="icon" href="icono-192.png?v=13"><link rel="apple-touch-icon" href="icono-192.png?v=13">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/estilos.css?v=12">
+<link rel="stylesheet" href="css/estilos.css?v=13">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -49,7 +49,7 @@
   <p class="mia-arriba"><span>Código <b id="mia-codigo"></b></span><span id="mia-van"></span></p>
   <div id="mia-tabla"></div>
   <div class="mandos"><button id="grita" class="fuerte">¡Lotería!</button><button id="elegir-ficha" class="crema"><img id="mi-ficha" alt="" width="40" height="40">Cambiar ficha</button></div>
-  <div class="abajo"><button id="otra-tabla" class="enlace">Otra tabla</button><button id="quitar" class="enlace">Quitar fichas</button></div>
+  <div class="abajo"><button id="otra-tabla" class="enlace">Cambiar tabla</button><button id="quitar" class="enlace">Otra partida</button></div>
 </main>
 
 <main id="tablas" role="tabpanel" aria-labelledby="t-tablas" hidden>
@@ -96,7 +96,7 @@
   <p id="grito-codigo"></p>
   <div id="grito-tabla" class="tabla"></div>
   <form id="pase"><label for="pase-n">Cuando te digan que sí ganaste, escribe tu número de ganador para presumir.</label><div><input id="pase-n" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" enterkeyhint="go"><button class="suave">Abrir</button></div><p id="pase-dice" role="status"></p></form>
-  <div class="inst-acc"><button id="presumir" class="fuerte">Presumir que gané</button><button id="grito-revisar" class="fuerte">Revisar aquí</button><button data-cierra class="suave">Seguir jugando</button></div>
+  <div class="inst-acc"><button id="presumir" class="fuerte">Presumir que gané</button><button id="grito-revisar" class="fuerte">Revisar aquí</button><button data-cierra class="suave">Seguir jugando</button><button id="grito-otra" class="suave">Otra partida</button></div>
 </dialog>
 
 <dialog id="gane" class="inst" aria-labelledby="gane-t">
@@ -128,7 +128,7 @@
 <div id="recado" role="status"></div>
 <noscript>Para jugar hay que tener JavaScript encendido.</noscript>
 <script>window.INSTALAR = { nombre: "Lotería fin de año", icono: "Lotería" };</script>
-<script defer src="js/instalar.js?v=12"></script>
-<script type="module" src="js/app.js?v=12"></script>
+<script defer src="js/instalar.js?v=13"></script>
+<script type="module" src="js/app.js?v=13"></script>
 </body>
 </html>

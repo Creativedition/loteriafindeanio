@@ -1,9 +1,9 @@
 // La tabla virtual: cada celular trae la suya, con su código de 5 letras. Quien canta escribe ese código y la app vuelve a formar la misma tabla.
-import { nombre } from "./config.js?v=12";
-import { leer, guardar } from "./guardado.js?v=12";
-import { hacerTablas, codigoNuevo, codigoBueno, paseBueno } from "./tablas.js?v=12";
-import { imagenGane, textoGane, compartir, bajar } from "./compartir.js?v=12";
-import { FICHAS, COLORES, tono, srcFicha, fichaElegida, guardaFicha } from "./fichas.js?v=12";
+import { nombre } from "./config.js?v=13";
+import { leer, guardar } from "./guardado.js?v=13";
+import { hacerTablas, codigoNuevo, codigoBueno, paseBueno } from "./tablas.js?v=13";
+import { imagenGane, textoGane, compartir, bajar } from "./compartir.js?v=13";
+import { FICHAS, COLORES, tono, srcFicha, fichaElegida, guardaFicha } from "./fichas.js?v=13";
 
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
 let codigo = "", cartas = [], marcas = [], gano = false, ficha = fichaElegida(), dibuja = null;
@@ -31,7 +31,8 @@ export function armarMiTabla({ imagen, puedeRevisar, revisar, recado }) {
   dibuja = imagen; const g = leer("mia"); pon(...(codigoBueno(g?.codigo) ? [g.codigo, g.marcas, g.gano] : [codigoNuevo()])); pintaTabla(); pintaFichas();
   $("#elegir-ficha").onclick = () => { $("#fichas").showModal(); $("#fichas").scrollTop = 0; };
   $("#seguro-si").onclick = () => { $("#seguro").close(); alSi?.(); };
-  $("#quitar").onclick = () => pregunta("¿Quitar todas tus fichas?", "Sí, quitarlas", () => { marcas = marcas.map(() => false); gano = false; guarda(); pintaTabla(); });
+  $("#grito-otra").onclick = () => { $("#grito").close(); otraPartida(); };
+  const otraPartida = $("#quitar").onclick = () => pregunta("¿Empezar otra partida? Se quitan tus fichas y te quedas con tu tabla.", "Sí, empezar otra", () => { marcas = marcas.map(() => false); gano = false; guarda(); pintaTabla(); recado("Tabla limpia para otra partida. ¡Suerte!"); });
   $("#otra-tabla").onclick = () => pregunta("¿Cambiar de tabla? Se quitan tus fichas.", "Sí, cambiarla", () => { pon(codigoNuevo()); pintaTabla(); recado(`Tabla nueva, código ${codigo}.`); });
   $("#grita").onclick = () => { $("#grito-codigo").textContent = codigo; $("#grito-revisar").hidden = !puedeRevisar(); $("#presumir").hidden = !gano; $("#pase").hidden = gano; $("#pase-n").value = ""; $("#pase-dice").textContent = ""; $("#grito-tabla").replaceChildren(...cartas.map((n, i) => el("figure", {}, imagen(n), ...(marcas[i] ? [el("img", { className: "encima", alt: "", src: srcFicha(ficha.tipo, ficha.color) })] : [])))); $("#grito").showModal(); };
   let foto = null, vista = "", vez = 0; const listo = (si) => { $("#gane-compartir").disabled = $("#gane-bajar").disabled = !si; };

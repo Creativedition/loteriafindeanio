@@ -1,10 +1,10 @@
-import { ESPERA, HOJAS, CARTAS, APP, nombre } from "./config.js?v=12";
-import { leer, guardar } from "./guardado.js?v=12";
-import { Partida } from "./partida.js?v=12";
-import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=12";
-import { hacerTablas, claveNueva, limpiaClave, claveBuena, codigoBueno, paseDe } from "./tablas.js?v=12";
-import { invitar, preparaInvitacion } from "./compartir.js?v=12";
-import { armarMiTabla, yaGano } from "./mitabla.js?v=12";
+import { ESPERA, HOJAS, CARTAS, APP, nombre } from "./config.js?v=13";
+import { leer, guardar } from "./guardado.js?v=13";
+import { Partida } from "./partida.js?v=13";
+import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=13";
+import { hacerTablas, claveNueva, limpiaClave, claveBuena, codigoBueno, paseDe } from "./tablas.js?v=13";
+import { invitar, preparaInvitacion } from "./compartir.js?v=13";
+import { armarMiTabla, yaGano } from "./mitabla.js?v=13";
 
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
 const dibujo = (n) => `cartas/${n || "dorso"}.svg${RECURSO}`, img = (n, alt = "") => el("img", { src: dibujo(n), alt, width: 500, height: 625, loading: "lazy", decoding: "async" });
@@ -93,7 +93,7 @@ function verLote(l) { // enseña lo último que se armó
 async function armar(l) {
   if (hecho?.clave === l.clave && hecho.hojas === l.hojas) return hecho.archivo; if (trabajando) return null; trabajando = true; const b = ["#generar", "#bajar", "#mandar"].map($); b.forEach((x) => { x.disabled = true; }); $("#haciendo").hidden = false; $("#falla").hidden = true; const barra = $("#haciendo i"); barra.style.transform = "scaleX(.02)";
   try {
-    const { hacerPDF } = await import("./pdf.js?v=12"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
+    const { hacerPDF } = await import("./pdf.js?v=13"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
     await Promise.all([...new Set(t.flat())].map((n) => pide(`impresion/${n}.jpg`)));
     const datos = await hacerPDF(t, l.clave, pide, (a) => { barra.style.transform = `scaleX(${a})`; }); hecho = { ...l, archivo: new File([datos], `Loteria-${l.clave}-${l.hojas * 2}-tablas.pdf`, { type: "application/pdf" }) }; return hecho.archivo;
   } catch (e) { console.warn(e); const f = $("#falla"); f.hidden = false; f.textContent = navigator.onLine === false ? "Sin internet no pude traer las figuras. Conéctate y vuelve a intentar." : "No se pudo armar el PDF. Vuelve a intentar."; return null; }
