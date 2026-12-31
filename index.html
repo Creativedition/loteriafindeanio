@@ -9,12 +9,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lotería fin de año">
 <meta property="og:description" content="Juega en tu celular o imprime tus tablas. Creado por Creativedition y Navi.">
-<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=7">
+<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=8">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icono-192.png?v=7"><link rel="apple-touch-icon" href="icono-192.png?v=7">
+<link rel="icon" href="icono-192.png?v=8"><link rel="apple-touch-icon" href="icono-192.png?v=8">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/estilos.css?v=7">
+<link rel="stylesheet" href="css/estilos.css?v=8">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -35,6 +35,7 @@
   <button id="carta" class="carta" aria-label="Oír otra vez la carta"><span class="foto"><img id="foto" alt="" width="500" height="625"><b id="numero" hidden></b></span><span id="nombre" aria-live="assertive"></span></button>
   <div id="avance" aria-hidden="true"><i></i></div>
   <p id="cuenta"></p>
+  <div class="inst-lados modos" id="modo-inicio" role="group" aria-label="Cómo se gana"><button type="button" data-modo="normal">Normal</button><button type="button" data-modo="llena">Tabla llena</button></div>
   <div id="pasadas" aria-label="Las últimas que salieron"></div>
   <div class="mandos">
     <button id="corre" class="fuerte"><svg><use href="#i-inicio"/></svg><span>Iniciar</span></button>
@@ -78,7 +79,7 @@
   <p id="premio-n"></p>
   <div class="fila" id="premio-ver"><button class="fuerte" data-ver="faltan" aria-expanded="false"></button><button class="suave" data-ver="salieron" aria-expanded="false"></button><button class="suave" data-ver="revisa" aria-expanded="false">Revisar la tabla ganadora</button></div>
   <div id="ver-faltan" hidden></div><div id="ver-salieron" hidden></div>
-  <form id="ver-revisa" hidden><p>Si es impresa, escribe su clave y su número, como <b>K7P3 · 12</b>. Si es virtual, solo su código de 5 letras.</p><div class="campos"><label>Clave o código<input id="r-clave" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="next"></label><label id="r-num">Número<input id="r-numero" type="number" inputmode="numeric" min="1" max="100" enterkeyhint="go"></label><button class="fuerte">Revisar</button></div><p id="r-dice" role="status"></p><div id="r-tabla" class="tabla"></div></form>
+  <form id="ver-revisa" hidden><div class="inst-lados modos" role="group" aria-label="Cómo se gana"><button type="button" data-modo="normal">Normal</button><button type="button" data-modo="llena">Tabla llena</button></div><p>Si es impresa, escribe su clave y su número, como <b>K7P3 · 12</b>. Si es virtual, solo su código de 5 letras.</p><div class="campos"><label>Clave o código<input id="r-clave" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="next"></label><label id="r-num">Número<input id="r-numero" type="number" inputmode="numeric" min="1" max="100" enterkeyhint="go"></label><button class="fuerte">Revisar</button></div><p id="r-dice" role="status"></p><div id="r-tabla" class="tabla"></div></form>
   <div class="fila final"><button id="seguir" class="suave">Seguir esta partida</button><button id="otra" class="suave">Empezar otra partida</button></div>
 </dialog>
 
@@ -110,6 +111,9 @@
   <h2 id="ajustes-t">Ajustes</h2>
   <h3>Tiempo entre cartas</h3>
   <div class="pasos" data-espera><button data-menos aria-label="Menos tiempo">−</button><p><b></b> de silencio</p><button data-mas aria-label="Más tiempo">+</button></div>
+  <h3>Cómo se gana</h3>
+  <div class="inst-lados modos" role="group" aria-label="Cómo se gana"><button type="button" data-modo="normal">Normal</button><button type="button" data-modo="llena">Tabla llena</button></div>
+  <p class="inst-nota modo-nota"></p>
   <h3>Voz</h3>
   <div class="inst-lados" id="voces"><button data-voz="grabada">La de la app</button><button data-voz="celular">La de mi celular</button></div>
   <p class="inst-nota" id="voz-nota"></p>
@@ -123,7 +127,7 @@
 <div id="recado" role="status"></div>
 <noscript>Para jugar hay que tener JavaScript encendido.</noscript>
 <script>window.INSTALAR = { nombre: "Lotería fin de año", icono: "Lotería" };</script>
-<script defer src="js/instalar.js?v=7"></script>
-<script type="module" src="js/app.js?v=7"></script>
+<script defer src="js/instalar.js?v=8"></script>
+<script type="module" src="js/app.js?v=8"></script>
 </body>
 </html>

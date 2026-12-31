@@ -1,15 +1,15 @@
 // El gritón: revuelve las 54, canta una, espera los segundos elegidos y canta la que sigue.
-import { CARTAS, ESPERA } from "./config.js?v=7";
-import { leer, guardar } from "./guardado.js?v=7";
-import { revuelve } from "./tablas.js?v=7";
-import { decir, callar, preparar, despertar } from "./voz.js?v=7";
+import { CARTAS, ESPERA } from "./config.js?v=8";
+import { leer, guardar } from "./guardado.js?v=8";
+import { revuelve } from "./tablas.js?v=8";
+import { decir, callar, preparar, despertar } from "./voz.js?v=8";
 
 const TODAS = CARTAS.map((_, i) => i + 1), valida = (p) => p && Array.isArray(p.orden) && p.orden.length === 54 && new Set(p.orden).size === 54 && p.orden.every((n) => TODAS.includes(n)) && p.van >= 0 && p.van <= 54;
 const suerte = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
 /** fase: lista | canta | espera | pausa | gano | fin */
 export class Partida {
   constructor(avisa) {
-    this.avisa = avisa; this.espera = Math.min(ESPERA.max, Math.max(ESPERA.min, leer("espera") || ESPERA.inicial)); this.voz = leer("voz") === "celular" ? "celular" : "grabada";
+    this.avisa = avisa; this.espera = Math.min(ESPERA.max, Math.max(ESPERA.min, leer("espera") || ESPERA.inicial)); this.voz = leer("voz") === "celular" ? "celular" : "grabada"; this.modo = leer("modo") === "llena" ? "llena" : "normal";
     const p = leer("partida"); this.nueva(false); if (valida(p) && p.van) { this.orden = p.orden; this.van = p.van; this.falta = p.dicha ? Math.min(this.espera * 1000, p.falta ?? this.espera * 1000) : null; this.fase = p.fase === "gano" ? "gano" : p.van === 54 && p.dicha ? "fin" : "pausa"; }
   }
   get carta() { return this.van ? this.orden[this.van - 1] : 0; }
@@ -40,5 +40,6 @@ export class Partida {
     this.espera = Math.min(ESPERA.max, Math.max(ESPERA.min, s)); guardar("espera", this.espera); const q = Math.max(0, this.espera * 1000 - lleva);
     if (this.fase === "espera") this.aguarda(q); else { if (this.falta != null && this.fase !== "fin") this.falta = q; this.avisa(); }
   }
+  ponModo(m) { this.modo = m; guardar("modo", m); this.avisa(); } // se puede cambiar a media partida: primero línea y luego llena
   ponVoz(v) { this.voz = v; guardar("voz", v); }
 }

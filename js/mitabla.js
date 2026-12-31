@@ -1,9 +1,9 @@
 // La tabla virtual: cada celular trae la suya, con su código de 5 letras. Quien canta escribe ese código y la app vuelve a formar la misma tabla.
-import { nombre } from "./config.js?v=7";
-import { leer, guardar } from "./guardado.js?v=7";
-import { hacerTablas, codigoNuevo, codigoBueno } from "./tablas.js?v=7";
-import { imagenGane, textoGane, compartir, bajar } from "./compartir.js?v=7";
-import { FICHAS, COLORES, tono, srcFicha, fichaElegida, guardaFicha } from "./fichas.js?v=7";
+import { nombre } from "./config.js?v=8";
+import { leer, guardar } from "./guardado.js?v=8";
+import { hacerTablas, codigoNuevo, codigoBueno } from "./tablas.js?v=8";
+import { imagenGane, textoGane, compartir, bajar } from "./compartir.js?v=8";
+import { FICHAS, COLORES, tono, srcFicha, fichaElegida, guardaFicha } from "./fichas.js?v=8";
 
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
 let codigo = "", cartas = [], marcas = [], ficha = fichaElegida(), dibuja = null;
