@@ -35,8 +35,8 @@ main { width: 100%; max-width: 560px; margin: 0 auto; padding: .8rem 1rem calc(e
 .fuerte { background: var(--oro); color: var(--tinta); } .crema { background: var(--crema); color: #6b0f29; } .suave { background: var(--vino2); color: var(--crema); }
 .fuerte:active, .suave:active, .crema:active, .pasos button:active { filter: brightness(.88); } button:disabled { opacity: .45; }
 .enlace { min-height: 44px; padding: 0 .4rem; color: var(--rosa); text-decoration: underline; text-underline-offset: 4px; }
-.abajo { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.2rem; min-height: 48px; }
-.pasos { display: inline-flex; align-items: center; gap: .3rem; } .pasos button { width: 48px; height: 48px; border-radius: 50%; background: var(--vino2); font-size: 1.7rem; font-weight: 700; line-height: 1; } .pasos p { min-width: 10.4rem; text-align: center; } .pasos b { font-weight: 700; }
+.abajo { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 .5rem; min-height: 48px; }
+.pasos { display: inline-flex; align-items: center; gap: .3rem; } .pasos button { width: 48px; height: 48px; border-radius: 50%; background: var(--vino2); font-size: 1.7rem; font-weight: 700; line-height: 1; } .pasos p { min-width: 8.8rem; text-align: center; } .pasos b { font-weight: 700; }
 
 .hoja { background: var(--papel); color: var(--tinta); border-radius: 18px; padding: 1.2rem; display: grid; gap: .9rem; margin-bottom: 1rem; } .hoja h2 { color: #6b0f29; }
 .hoja .suave { background: #f1dfc0; color: var(--tinta); }
