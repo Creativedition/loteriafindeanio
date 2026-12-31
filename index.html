@@ -1,4 +1,95 @@
 <!doctype html>
-<html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lotería fin de año</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;background:#5c0f24;color:#fbf1dd;font:1.2rem/1.5 system-ui,sans-serif;padding:1.5rem}h1{font-size:2.4rem;line-height:1.1;margin:0 0 .6rem}</style>
-<h1>Lotería fin de año</h1><p>Ya casi. Estamos barajando las cartas.</p></html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lotería fin de año</title>
+<meta name="description" content="Canta las 54 cartas de fin de año y arma tablas para imprimir.">
+<meta name="theme-color" content="#5c0f24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lotería fin de año">
+<meta property="og:description" content="54 cartas, gritón y tablas para imprimir. ¡Arma la tuya!">
+<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono-192.png?v=1"><link rel="apple-touch-icon" href="icono-192.png?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/estilos.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></symbol>
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z" fill="currentColor"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14"/></symbol>
+  <symbol id="i-compartir" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5v9h14v-9h-1"/></symbol>
+</svg>
+<header id="arriba">
+  <h1>Lotería <span>fin de año</span></h1>
+  <button id="abre-ajustes" class="chico"><svg><use href="#i-ajustes"/></svg>Ajustes</button>
+  <nav role="tablist" aria-label="Partes de la lotería"><button role="tab" id="t-cantar" aria-controls="cantar" aria-selected="true">Cantar</button><button role="tab" id="t-tablas" aria-controls="tablas" aria-selected="false">Tablas</button></nav>
+</header>
+
+<main id="cantar" role="tabpanel" aria-labelledby="t-cantar">
+  <button id="carta" class="carta" aria-label="Oír otra vez la carta"><span class="foto"><img id="foto" alt="" width="500" height="625"><b id="numero" hidden></b></span><span id="nombre" aria-live="assertive"></span></button>
+  <div id="avance" aria-hidden="true"><i></i></div>
+  <p id="cuenta"></p>
+  <div id="pasadas" aria-label="Las últimas que salieron"></div>
+  <div class="mandos">
+    <button id="corre" class="fuerte"><svg><use href="#i-inicio"/></svg><span>Iniciar</span></button>
+    <button id="ganaron" class="crema" hidden>¡Ya ganaron!</button>
+  </div>
+  <div class="abajo"><div class="pasos" data-espera><button data-menos aria-label="Menos tiempo">−</button><p><b></b> entre cartas</p><button data-mas aria-label="Más tiempo">+</button></div><button id="de-nuevo" class="enlace" hidden>Empezar otra partida</button></div>
+</main>
+
+<main id="tablas" role="tabpanel" aria-labelledby="t-tablas" hidden>
+  <section class="hoja">
+    <h2>Tablas para imprimir</h2>
+    <p>Dos tablas por hoja tamaño carta. Ninguna se repite.</p>
+    <div class="pasos grande" id="hojas"><button data-menos aria-label="Menos hojas">−</button><p><b></b><span></span></p><button data-mas aria-label="Más hojas">+</button></div>
+    <input id="cuantas" type="range" aria-label="Número de hojas">
+    <button id="generar" class="fuerte">Generar PDF</button>
+    <div id="haciendo" role="status" hidden><p>Armando tu PDF…</p><div class="barra"><i></i></div></div>
+    <p id="falla" role="alert" hidden></p>
+  </section>
+  <section class="hoja" id="listo" hidden>
+    <h2 id="listo-t"></h2>
+    <p id="listo-n"></p>
+    <div class="fila"><button id="bajar" class="fuerte"><svg><use href="#i-bajar"/></svg>Descargar PDF</button><button id="mandar" class="suave"><svg><use href="#i-compartir"/></svg>Compartir</button></div>
+    <ul class="consejo"><li>Imprime a color, en hoja carta y horizontal.</li><li>Corta por la línea punteada.</li></ul>
+    <div id="muestra" aria-label="Así sale la primera hoja"></div>
+  </section>
+</main>
+
+<dialog id="premio" aria-labelledby="premio-t">
+  <button class="cerrar" data-cierra aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button>
+  <h2 id="premio-t">¡Lotería!</h2>
+  <p id="premio-n"></p>
+  <div class="fila" id="premio-ver"><button class="fuerte" data-ver="faltan" aria-expanded="false"></button><button class="suave" data-ver="salieron" aria-expanded="false"></button><button class="suave" data-ver="revisa" aria-expanded="false">Revisar la tabla ganadora</button></div>
+  <div id="ver-faltan" hidden></div><div id="ver-salieron" hidden></div>
+  <form id="ver-revisa" hidden><p>Escribe lo que dice la tabla en la esquina, por ejemplo <b>K7P3 · 12</b>.</p><div class="campos"><label>Clave<input id="r-clave" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="next"></label><label>Número<input id="r-numero" type="number" inputmode="numeric" min="1" max="100" enterkeyhint="go"></label><button class="fuerte">Revisar</button></div><p id="r-dice" role="status"></p><div id="r-tabla" class="tabla"></div></form>
+  <div class="fila final"><button id="seguir" class="suave">Seguir esta partida</button><button id="otra" class="suave">Empezar otra partida</button></div>
+</dialog>
+
+<dialog id="ajustes" class="inst" aria-labelledby="ajustes-t">
+  <h2 id="ajustes-t">Ajustes</h2>
+  <h3>Tiempo entre cartas</h3>
+  <div class="pasos" data-espera><button data-menos aria-label="Menos tiempo">−</button><p><b></b> de silencio</p><button data-mas aria-label="Más tiempo">+</button></div>
+  <h3>Voz</h3>
+  <div class="inst-lados" id="voces"><button data-voz="grabada">La de la app</button><button data-voz="celular">La de mi celular</button></div>
+  <p class="inst-nota" id="voz-nota"></p>
+  <button id="probar" class="suave">Probar la voz</button>
+  <h3 id="version"></h3>
+  <p id="hay-nueva" class="inst-nota" role="status"></p>
+  <p id="sin-red" class="inst-nota"></p>
+  <div class="inst-acc"><button id="actualizar" class="fuerte" hidden>Actualizar</button><button class="suave" data-instalar hidden>Instalar la app</button><button data-cierra class="suave">Cerrar</button></div>
+  <p class="inst-nota">Creado por Creativedition y Navi. La voz de la app está hecha por computadora.</p>
+</dialog>
+<div id="recado" role="status"></div>
+<noscript>Para jugar hay que tener JavaScript encendido.</noscript>
+<script>window.INSTALAR = { nombre: "Lotería fin de año", icono: "Lotería" };</script>
+<script defer src="js/instalar.js?v=1"></script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
