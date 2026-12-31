@@ -1,8 +1,8 @@
-import { ESPERA, HOJAS, CARTAS, APP, nombre } from "./config.js?v=4";
-import { leer, guardar } from "./guardado.js?v=4";
-import { Partida } from "./partida.js?v=4";
-import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=4";
-import { hacerTablas, claveNueva, limpiaClave, claveBuena } from "./tablas.js?v=4";
+import { ESPERA, HOJAS, CARTAS, APP, nombre } from "./config.js?v=5";
+import { leer, guardar } from "./guardado.js?v=5";
+import { Partida } from "./partida.js?v=5";
+import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=5";
+import { hacerTablas, claveNueva, limpiaClave, claveBuena } from "./tablas.js?v=5";
 
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
 const dibujo = (n) => `cartas/${n || "dorso"}.svg${RECURSO}`, img = (n, alt = "") => el("img", { src: dibujo(n), alt, width: 500, height: 625, loading: "lazy", decoding: "async" });
@@ -36,7 +36,7 @@ function barra() { if (andando) return; andando = true; const paso = () => { pon
 $("#corre").onclick = () => (partida.corre ? partida.pausa() : partida.sigue());
 $("#carta").onclick = () => partida.repite();
 $("#ganaron").onclick = () => { if (partida.fase !== "fin") partida.ganaron(); premio(); };
-const otra = () => { $("#premio").close(); partida.nueva(); recado("Cartas revueltas otra vez."); }; $("#de-nuevo").onclick = otra; $("#otra").onclick = otra;
+const otra = () => { $("#premio").close(); partida.nueva(); }; $("#de-nuevo").onclick = otra; $("#otra").onclick = otra;
 document.querySelectorAll("[data-espera]").forEach((q) => { q.querySelector("[data-menos]").onclick = () => partida.ponEspera(partida.espera - 1); q.querySelector("[data-mas]").onclick = () => partida.ponEspera(partida.espera + 1); });
 
 // pantalla prendida mientras canta; si salen de la página se pausa para que nadie pierda cartas
@@ -74,7 +74,7 @@ function verLote(l) { // enseña lo último que se armó
 async function armar(l) {
   if (hecho?.clave === l.clave && hecho.hojas === l.hojas) return hecho.archivo; if (trabajando) return null; trabajando = true; const b = ["#generar", "#bajar", "#mandar"].map($); b.forEach((x) => { x.disabled = true; }); $("#haciendo").hidden = false; $("#falla").hidden = true; const barra = $("#haciendo i"); barra.style.transform = "scaleX(.02)";
   try {
-    const { hacerPDF } = await import("./pdf.js?v=4"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
+    const { hacerPDF } = await import("./pdf.js?v=5"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
     await Promise.all([...new Set(t.flat())].map((n) => pide(`impresion/${n}.jpg`)));
     const datos = await hacerPDF(t, l.clave, pide, (a) => { barra.style.transform = `scaleX(${a})`; }); hecho = { ...l, archivo: new File([datos], `Loteria-${l.clave}-${l.hojas * 2}-tablas.pdf`, { type: "application/pdf" }) }; return hecho.archivo;
   } catch (e) { console.warn(e); const f = $("#falla"); f.hidden = false; f.textContent = navigator.onLine === false ? "Sin internet no pude traer las figuras. Conéctate y vuelve a intentar." : "No se pudo armar el PDF. Vuelve a intentar."; return null; }

@@ -1,8 +1,8 @@
 // El gritón: revuelve las 54, canta una, espera los segundos elegidos y canta la que sigue.
-import { CARTAS, ESPERA } from "./config.js?v=4";
-import { leer, guardar } from "./guardado.js?v=4";
-import { revuelve } from "./tablas.js?v=4";
-import { decir, callar, preparar, despertar } from "./voz.js?v=4";
+import { CARTAS, ESPERA } from "./config.js?v=5";
+import { leer, guardar } from "./guardado.js?v=5";
+import { revuelve } from "./tablas.js?v=5";
+import { decir, callar, preparar, despertar } from "./voz.js?v=5";
 
 const TODAS = CARTAS.map((_, i) => i + 1), valida = (p) => p && Array.isArray(p.orden) && p.orden.length === 54 && new Set(p.orden).size === 54 && p.orden.every((n) => TODAS.includes(n)) && p.van >= 0 && p.van <= 54;
 const suerte = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
