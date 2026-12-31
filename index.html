@@ -9,12 +9,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lotería fin de año">
 <meta property="og:description" content="Juega en tu celular o imprime tus tablas. Creado por Creativedition y Navi.">
-<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=9">
+<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=10">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icono-192.png?v=9"><link rel="apple-touch-icon" href="icono-192.png?v=9">
+<link rel="icon" href="icono-192.png?v=10"><link rel="apple-touch-icon" href="icono-192.png?v=10">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/estilos.css?v=9">
+<link rel="stylesheet" href="css/estilos.css?v=10">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -79,7 +79,7 @@
   <p id="premio-n"></p>
   <div class="fila" id="premio-ver"><button class="fuerte" data-ver="faltan" aria-expanded="false"></button><button class="suave" data-ver="salieron" aria-expanded="false"></button><button class="suave" data-ver="revisa" aria-expanded="false">Revisar la tabla ganadora</button></div>
   <div id="ver-faltan" hidden></div><div id="ver-salieron" hidden></div>
-  <form id="ver-revisa" hidden><div class="inst-lados modos" role="group" aria-label="Cómo se gana"><button type="button" data-modo="normal">Normal</button><button type="button" data-modo="llena">Tabla llena</button></div><p>Si es impresa, escribe su clave y su número, como <b>K7P3 · 12</b>. Si es virtual, solo su código de 5 letras.</p><div class="campos"><label>Clave o código<input id="r-clave" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="next"></label><label id="r-num">Número<input id="r-numero" type="number" inputmode="numeric" min="1" max="100" enterkeyhint="go"></label><button class="fuerte">Revisar</button></div><p id="r-dice" role="status"></p><div id="r-tabla" class="tabla"></div></form>
+  <form id="ver-revisa" hidden><div class="inst-lados modos" role="group" aria-label="Cómo se gana"><button type="button" data-modo="normal">Normal</button><button type="button" data-modo="llena">Tabla llena</button></div><p>Si es impresa, escribe su clave y su número, como <b>K7P3 · 12</b>. Si es virtual, solo su código de 5 letras.</p><div class="campos"><label>Clave o código<input id="r-clave" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="next"></label><label id="r-num">Número<input id="r-numero" type="number" inputmode="numeric" min="1" max="100" enterkeyhint="go"></label><button class="fuerte">Revisar</button></div><p id="r-dice" role="status"></p><div id="r-gano" hidden><p id="r-pase" hidden>Número de ganador: <b></b> Dáselo para que lo escriba en su celular.</p><button type="button" id="r-presumir" class="fuerte"><svg><use href="#i-compartir"/></svg>Presumir que ganó</button></div><div id="r-tabla" class="tabla"></div></form>
   <div class="fila final"><button id="seguir" class="suave">Seguir esta partida</button><button id="otra" class="suave">Empezar otra partida</button></div>
 </dialog>
 
@@ -95,7 +95,8 @@
   <p>Dile tu código a quien canta, para que revise tu tabla.</p>
   <p id="grito-codigo"></p>
   <div id="grito-tabla" class="tabla"></div>
-  <div class="inst-acc"><button id="grito-revisar" class="fuerte">Revisar aquí</button><button id="presumir" class="suave">Presumir que gané</button><button data-cierra class="suave">Seguir jugando</button></div>
+  <form id="pase"><label for="pase-n">Cuando te digan que sí ganaste, escribe tu número de ganador para presumir.</label><div><input id="pase-n" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" enterkeyhint="go"><button class="suave">Abrir</button></div><p id="pase-dice" role="status"></p></form>
+  <div class="inst-acc"><button id="presumir" class="fuerte">Presumir que gané</button><button id="grito-revisar" class="fuerte">Revisar aquí</button><button data-cierra class="suave">Seguir jugando</button></div>
 </dialog>
 
 <dialog id="gane" class="inst" aria-labelledby="gane-t">
@@ -127,7 +128,7 @@
 <div id="recado" role="status"></div>
 <noscript>Para jugar hay que tener JavaScript encendido.</noscript>
 <script>window.INSTALAR = { nombre: "Lotería fin de año", icono: "Lotería" };</script>
-<script defer src="js/instalar.js?v=9"></script>
-<script type="module" src="js/app.js?v=9"></script>
+<script defer src="js/instalar.js?v=10"></script>
+<script type="module" src="js/app.js?v=10"></script>
 </body>
 </html>

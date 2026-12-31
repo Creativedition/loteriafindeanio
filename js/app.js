@@ -1,10 +1,10 @@
-import { ESPERA, HOJAS, CARTAS, APP, nombre } from "./config.js?v=9";
-import { leer, guardar } from "./guardado.js?v=9";
-import { Partida } from "./partida.js?v=9";
-import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=9";
-import { hacerTablas, claveNueva, limpiaClave, claveBuena, codigoBueno } from "./tablas.js?v=9";
-import { invitar, preparaInvitacion } from "./compartir.js?v=9";
-import { armarMiTabla } from "./mitabla.js?v=9";
+import { ESPERA, HOJAS, CARTAS, APP, nombre } from "./config.js?v=10";
+import { leer, guardar } from "./guardado.js?v=10";
+import { Partida } from "./partida.js?v=10";
+import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=10";
+import { hacerTablas, claveNueva, limpiaClave, claveBuena, codigoBueno, paseDe } from "./tablas.js?v=10";
+import { invitar, preparaInvitacion } from "./compartir.js?v=10";
+import { armarMiTabla, yaGano } from "./mitabla.js?v=10";
 
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
 const dibujo = (n) => `cartas/${n || "dorso"}.svg${RECURSO}`, img = (n, alt = "") => el("img", { src: dibujo(n), alt, width: 500, height: 625, loading: "lazy", decoding: "async" });
@@ -61,23 +61,23 @@ function abre(k) { for (const b of document.querySelectorAll("[data-ver]")) { co
 function premio() {
   const s = partida.van, f = 54 - s; $("#premio-t").textContent = partida.fase === "fin" ? "Se acabaron" : "¡Lotería!"; $("#premio-n").textContent = f ? `Salieron ${cuantas(s, "carta", "cartas")} y faltaron ${f}.` : "Salieron las 54 cartas.";
   $('[data-ver="faltan"]').textContent = `Mostrar las que faltaron (${f})`; $('[data-ver="faltan"]').hidden = !f; $('[data-ver="salieron"]').textContent = `Ver las que salieron (${s})`; $("#seguir").hidden = partida.fase === "fin";
-  for (const v of ["faltan", "salieron", "revisa"]) $("#ver-" + v).hidden = true; document.querySelectorAll("[data-ver]").forEach((b) => b.setAttribute("aria-expanded", false)); $("#r-dice").textContent = ""; $("#r-tabla").replaceChildren(); $("#r-numero").value = ""; $("#r-clave").value = leer("lote")?.clave || ""; ponNumero(); if (!$("#premio").open) $("#premio").showModal(); $("#premio").scrollTop = 0;
+  for (const v of ["faltan", "salieron", "revisa"]) $("#ver-" + v).hidden = true; document.querySelectorAll("[data-ver]").forEach((b) => b.setAttribute("aria-expanded", false)); $("#r-dice").textContent = ""; $("#r-gano").hidden = true; $("#r-tabla").replaceChildren(); $("#r-numero").value = ""; $("#r-clave").value = leer("lote")?.clave || ""; ponNumero(); if (!$("#premio").open) $("#premio").showModal(); $("#premio").scrollTop = 0;
 }
 document.querySelectorAll("[data-ver]").forEach((b) => { b.onclick = () => abre(b.dataset.ver); });
 $("#seguir").onclick = () => { $("#premio").close(); partida.sigue(); };
 const esVirtual = () => limpiaClave($("#r-clave").value).length === 5, ponNumero = () => { $("#r-num").hidden = esVirtual(); }; $("#r-clave").oninput = ponNumero; $("#r-clave").onfocus = (e) => e.target.select();
 $("#ver-revisa").onsubmit = (e) => {
-  e.preventDefault(); const k = limpiaClave($("#r-clave").value), virtual = esVirtual(), n = virtual ? 1 : +$("#r-numero").value, d = $("#r-dice"); d.className = ""; $("#r-tabla").replaceChildren();
+  e.preventDefault(); const k = limpiaClave($("#r-clave").value), virtual = esVirtual(), n = virtual ? 1 : +$("#r-numero").value, d = $("#r-dice"); d.className = ""; $("#r-gano").hidden = true; $("#r-tabla").replaceChildren();
   if (!(virtual ? codigoBueno(k) : claveBuena(k))) { d.textContent = "Ese código no existe. Revisa las letras."; return; } if (!(Number.isInteger(n) && n >= 1 && n <= 100)) { d.textContent = "El número va del 1 al 100."; return; }
   const t = hacerTablas(k, n)[n - 1], s = new Set(partida.salieron), si = t.map((x) => s.has(x)), hay = si.filter(Boolean).length, lin = (l) => l.every((i) => si[i]), q = [0, 1, 2, 3];
   const filas = q.filter((f) => lin(q.map((c) => f * 4 + c))).length + q.filter((c) => lin(q.map((f) => f * 4 + c))).length + (lin([0, 5, 10, 15]) ? 1 : 0) + (lin([3, 6, 9, 12]) ? 1 : 0), trae = []; if (filas) trae.push(cuantas(filas, "línea", "líneas")); if (lin([0, 3, 12, 15])) trae.push("las 4 esquinas"); const cuadros = [0, 1, 2, 4, 5, 6, 8, 9, 10].filter((i) => lin([i, i + 1, i + 4, i + 5])).length; if (cuadros) trae.push(cuantas(cuadros, "cuadrito", "cuadritos"));
-  const llena = partida.modo === "llena", gano = hay === 16 || (!llena && trae.length > 0); d.className = gano ? "gano" : "";
+  const llena = partida.modo === "llena", gano = hay === 16 || (!llena && trae.length > 0); d.className = gano ? "gano" : ""; $("#r-gano").hidden = !gano; if (gano) { $("#r-pase").hidden = !virtual; $("#r-pase b").textContent = virtual ? paseDe(k) : ""; $("#r-presumir").onclick = () => miTabla.presume(t, si); if (virtual) yaGano(k); }
   d.textContent = hay === 16 ? "¡Sí ganó! Tabla llena, salieron sus 16." : gano ? `¡Sí ganó! Completó ${trae.length > 1 ? trae.slice(0, -1).join(", ") + " y " + trae.at(-1) : trae[0]}.` : llena ? `Todavía no gana. Para la llena le ${16 - hay === 1 ? "falta 1 carta" : `faltan ${16 - hay} cartas`}.` : `Todavía no gana. Salieron ${hay} de sus 16, sin completar línea, esquinas ni cuadrito.`;
   $("#r-tabla").replaceChildren(...t.map((x, i) => el("figure", { className: si[i] ? "si" : "no" }, img(x, nombre(x)), el("figcaption", { textContent: si[i] ? "Salió" : "No ha salido" })))); document.activeElement?.blur(); d.scrollIntoView({ block: "start", behavior: "smooth" });
 };
 
 // ——— Mi tabla ———
-armarMiTabla({ imagen: (n) => img(n), puedeRevisar: () => partida.van > 0, recado, revisar: (k) => { if (partida.fase !== "fin") partida.ganaron(); pestana("cantar"); premio(); $("#r-clave").value = k; ponNumero(); abre("revisa"); $("#ver-revisa").requestSubmit(); } });
+const miTabla = armarMiTabla({ imagen: (n) => img(n), puedeRevisar: () => partida.van > 0, recado, revisar: (k) => { if (partida.fase !== "fin") partida.ganaron(); pestana("cantar"); premio(); $("#r-clave").value = k; ponNumero(); abre("revisa"); $("#ver-revisa").requestSubmit(); } });
 preparaInvitacion(); $("#invitar").onclick = () => invitar(donde === "mia", recado);
 if (location.hash === "#mitabla") pestana("mia");
 
@@ -93,7 +93,7 @@ function verLote(l) { // enseña lo último que se armó
 async function armar(l) {
   if (hecho?.clave === l.clave && hecho.hojas === l.hojas) return hecho.archivo; if (trabajando) return null; trabajando = true; const b = ["#generar", "#bajar", "#mandar"].map($); b.forEach((x) => { x.disabled = true; }); $("#haciendo").hidden = false; $("#falla").hidden = true; const barra = $("#haciendo i"); barra.style.transform = "scaleX(.02)";
   try {
-    const { hacerPDF } = await import("./pdf.js?v=9"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
+    const { hacerPDF } = await import("./pdf.js?v=10"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
     await Promise.all([...new Set(t.flat())].map((n) => pide(`impresion/${n}.jpg`)));
     const datos = await hacerPDF(t, l.clave, pide, (a) => { barra.style.transform = `scaleX(${a})`; }); hecho = { ...l, archivo: new File([datos], `Loteria-${l.clave}-${l.hojas * 2}-tablas.pdf`, { type: "application/pdf" }) }; return hecho.archivo;
   } catch (e) { console.warn(e); const f = $("#falla"); f.hidden = false; f.textContent = navigator.onLine === false ? "Sin internet no pude traer las figuras. Conéctate y vuelve a intentar." : "No se pudo armar el PDF. Vuelve a intentar."; return null; }

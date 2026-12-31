@@ -1,5 +1,5 @@
 // Arma las tablas. Con la misma clave (4 letras) salen siempre las mismas, así la app puede revisar una tabla ya impresa.
-import { CARTAS } from "./config.js?v=9";
+import { CARTAS } from "./config.js?v=10";
 const LETRAS = "ACDEFGHJKMNPRTUVWXY3479"; // sin las que se confunden: O 0, I 1 L, S 5, B 8, Z 2, Q 6
 export const TOPE = 100, IGUALES = 9; // dos tablas comparten a lo mucho 9 de sus 16 figuras
 
@@ -31,3 +31,8 @@ export function hacerTablas(clave, cuantas) {
   }
   return tablas;
 }
+
+// Número de ganador: sale de la tabla y de la hora, así el celular de quien juega lo comprueba sin internet. Sirve de media hora a una hora.
+const RATO = 1800000, numero = (k, r) => { let h = 2166136261; for (const c of `gano ${k} ${r}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822507) >>> 0; h ^= h >>> 13; return String((h >>> 0) % 9000 + 1000); };
+export const paseDe = (k, t = Date.now()) => numero(k, Math.floor(t / RATO));
+export const paseBueno = (k, n, t = Date.now()) => [-1, 0, 1].some((d) => numero(k, Math.floor(t / RATO) + d) === String(n).trim());
