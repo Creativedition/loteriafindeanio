@@ -1,6 +1,6 @@
 // Dice las cartas. Dos voces: la grabada (viene con la app, funciona sin internet) y la del celular.
 // Si la del celular no contesta, entra la grabada; si no hay ninguna, la partida sigue con la carta en pantalla.
-import { nombre } from "./config.js?v=13";
+import { nombre } from "./config.js?v=14";
 let cx = null, sale = null, fuente = null, turno = 0, fallas = 0; const guardadas = new Map();
 export const RECURSO = "?r=1"; // súbelo si cambian las figuras o las voces
 

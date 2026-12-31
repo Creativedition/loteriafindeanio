@@ -9,12 +9,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lotería fin de año">
 <meta property="og:description" content="Juega en tu celular o imprime tus tablas. Creado por Creativedition y Navi.">
-<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=13">
+<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=14">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icono-192.png?v=13"><link rel="apple-touch-icon" href="icono-192.png?v=13">
+<link rel="icon" href="icono-192.png?v=14"><link rel="apple-touch-icon" href="icono-192.png?v=14">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/estilos.css?v=13">
+<link rel="stylesheet" href="css/estilos.css?v=14">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -46,10 +46,12 @@
 
 <main id="mia" role="tabpanel" aria-labelledby="t-mia" hidden>
   <button id="cantando" hidden><b></b><span>Ver</span></button>
-  <p class="mia-arriba"><span>Código <b id="mia-codigo"></b></span><span id="mia-van"></span></p>
-  <div id="mia-tabla"></div>
+  <div id="mias">
+    <section class="una"><p class="mia-arriba"><span>Código <b id="mia-codigo"></b></span><span id="mia-van"></span><button id="grita-1" class="grita fuerte">¡Lotería!</button></p><div id="mia-tabla" class="mia-tabla"></div></section>
+    <section class="una" hidden><p class="mia-arriba"><span>Código <b id="mia-codigo2"></b></span><span id="mia-van2"></span><button id="grita-2" class="grita fuerte">¡Lotería!</button></p><div id="mia-tabla2" class="mia-tabla"></div></section>
+  </div>
   <div class="mandos"><button id="grita" class="fuerte">¡Lotería!</button><button id="elegir-ficha" class="crema"><img id="mi-ficha" alt="" width="40" height="40">Cambiar ficha</button></div>
-  <div class="abajo"><button id="otra-tabla" class="enlace">Cambiar tabla</button><button id="quitar" class="enlace">Otra partida</button></div>
+  <div class="tres"><button id="quitar"></button><button id="otra-tabla"></button><button id="dos"></button></div>
 </main>
 
 <main id="tablas" role="tabpanel" aria-labelledby="t-tablas" hidden>
@@ -128,7 +130,7 @@
 <div id="recado" role="status"></div>
 <noscript>Para jugar hay que tener JavaScript encendido.</noscript>
 <script>window.INSTALAR = { nombre: "Lotería fin de año", icono: "Lotería" };</script>
-<script defer src="js/instalar.js?v=13"></script>
-<script type="module" src="js/app.js?v=13"></script>
+<script defer src="js/instalar.js?v=14"></script>
+<script type="module" src="js/app.js?v=14"></script>
 </body>
 </html>
