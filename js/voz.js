@@ -1,10 +1,12 @@
 // Dice las cartas. Dos voces: la grabada (viene con la app, funciona sin internet) y la del celular.
 // Si la del celular no contesta, entra la grabada; si no hay ninguna, la partida sigue con la carta en pantalla.
-import { nombre } from "./config.js?v=18";
+import { nombre } from "./config.js?v=19";
 let cx = null, sale = null, fuente = null, turno = 0, fallas = 0; const guardadas = new Map();
-export const RECURSO = "?r=1"; // súbelo si cambian las figuras o las voces
+// Figuras y voces se quedan guardadas en el celular. Si cambia una sola, ponla aquí con número nuevo y lo mismo en NUEVAS de sw.js: así solo se baja esa
+const NUEVAS = { "cartas/10.svg": "1-2", "impresion/10.jpg": "1-2" }; // El abrazo, redibujado
+export const recurso = (ruta) => `${ruta}?r=${NUEVAS[ruta] || "1"}`;
 
-const bajar = (n) => { if (!guardadas.has(n)) guardadas.set(n, fetch(`voz/${n}.mp3${RECURSO}`).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then((b) => cx.decodeAudioData(b)).catch((e) => { guardadas.delete(n); throw e; })); return guardadas.get(n); };
+const bajar = (n) => { if (!guardadas.has(n)) guardadas.set(n, fetch(recurso(`voz/${n}.mp3`)).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then((b) => cx.decodeAudioData(b)).catch((e) => { guardadas.delete(n); throw e; })); return guardadas.get(n); };
 /** hay que llamarla dentro de un toque: así el navegador deja sonar */
 export function despertar() {
   if (!cx) { cx = new (window.AudioContext || window.webkitAudioContext)(); const tope = cx.createDynamicsCompressor(); tope.threshold.value = -3; tope.ratio.value = 12; tope.knee.value = 3; tope.attack.value = .002; sale = cx.createGain(); sale.gain.value = 1.25; sale.connect(tope).connect(cx.destination); }

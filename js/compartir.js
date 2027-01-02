@@ -1,5 +1,5 @@
 // Compartir: la invitación y la imagen de "¡Gané la lotería!". Todo se arma en el celular; no se sube nada.
-import { APP, CREDITO, DIRECCION } from "./config.js?v=18";
+import { APP, CREDITO, DIRECCION } from "./config.js?v=19";
 const CASA = location.origin + location.pathname.replace(/index\.html$/, "");
 const carga = (src) => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => mal(new Error("no cargó " + src.slice(0, 40))); i.src = src; });
 
@@ -14,7 +14,7 @@ export async function compartir(texto, archivo, recado) {
 export function bajar(archivo) { const u = URL.createObjectURL(archivo), a = Object.assign(document.createElement("a"), { href: u, download: archivo.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
 
 // la imagen de invitación se baja antes, para que el menú abra en el mismo toque
-let invitacion = null; export const preparaInvitacion = () => (invitacion ||= fetch("invitacion.jpg?v=18").then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => (invitacion.lista = new File([b], "Loteria-fin-de-anio.jpg", { type: "image/jpeg" }))).catch(() => { invitacion = null; }));
+let invitacion = null; export const preparaInvitacion = () => (invitacion ||= fetch("invitacion.jpg?v=19").then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => (invitacion.lista = new File([b], "Loteria-fin-de-anio.jpg", { type: "image/jpeg" }))).catch(() => { invitacion = null; }));
 export const invitar = (jugar, recado) => { const f = invitacion?.lista || null; if (!f) preparaInvitacion(); return compartir(`¡Estoy jugando Lotería de fin de año de Creativedition! 🎉 ¿Quieres jugar? Da clic aquí: ${CASA}${jugar ? "#mitabla" : ""}`, f, recado); };
 export const textoGane = () => `¡Gané la ${APP}! 🎉 Juega tú también: ${CASA}#mitabla\n${CREDITO}`;
 
