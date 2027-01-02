@@ -1,5 +1,7 @@
 # Lotería fin de año
 
+> La lotería se mudó a https://creativedition.github.io/loteriasm/findeanio/ (repositorio loteriasm). Esta página solo enseña el aviso. El juego completo de antes está en el historial, cambio `8d1387a`.
+
 Página web para jugar lotería con 54 cartas de fin de año. Creado por Creativedition y Navi.
 
 - **Cantar:** revuelve las 54 cartas y las dice una por una, con los segundos de silencio que se elijan. Tiene Iniciar, Pausa y ¡Ya ganaron!, que enseña las que faltaron y revisa la tabla ganadora con su clave.

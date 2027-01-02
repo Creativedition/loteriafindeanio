@@ -3,136 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lotería fin de año</title>
-<meta name="description" content="Canta las 54 cartas de fin de año, juega con tabla virtual o arma tablas para imprimir.">
+<!-- La página de antes busca aquí app.js?v=20 para saber que hay algo nuevo. El juego de antes está completo en el historial de este repositorio, cambio 8d1387a. -->
+<title>La lotería se mudó · Lotería fin de año</title>
+<meta name="description" content="La Lotería fin de año se mudó junto con las demás loterías de Creativedition.">
 <meta name="theme-color" content="#5c0f24">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Lotería fin de año">
-<meta property="og:description" content="Juega en tu celular o imprime tus tablas. Creado por Creativedition y Navi.">
-<meta property="og:image" content="https://creativedition.github.io/loteriafindeanio/vista.jpg?v=19">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icono-192.png?v=19"><link rel="apple-touch-icon" href="icono-192.png?v=19">
+<meta property="og:title" content="La lotería se mudó">
+<meta property="og:description" content="Entra por aquí a la nueva Lotería fin de año de Creativedition.">
+<meta property="og:image" content="https://creativedition.github.io/loteriasm/findeanio/vista.jpg?v=20">
+<link rel="canonical" href="https://creativedition.github.io/loteriasm/findeanio/">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/estilos.css?v=19">
+<link rel="icon" href="icono-192.png?v=19">
+<style>
+@font-face { font-family: Limelight; src: url(fuentes/limelight.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; src: url(fuentes/barlow600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Barlow; src: url(fuentes/barlow700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+* { box-sizing: border-box; margin: 0; } html { background: #5c0f24; }
+body { min-height: 100dvh; display: grid; place-items: center; padding: max(1.4rem, env(safe-area-inset-top)) 1.4rem 1.4rem; color: #fff6e4; font: 600 1.25rem/1.4 Barlow, "Arial Narrow", sans-serif; text-align: center; background: radial-gradient(circle at 50% 30%, transparent, #5c0f24 78%), repeating-conic-gradient(from 0deg at 50% 30%, #6f1a2c 0 5.625deg, #5c0f24 5.625deg 11.25deg); }
+main { max-width: 27rem; display: grid; justify-items: center; gap: 1.2rem; }
+img { width: min(44vw, 11rem); height: auto; border: 7px solid #fff6e4; border-radius: 16px; transform: rotate(-4deg); box-shadow: 0 8px 24px #0006; margin-bottom: .4rem; }
+h1 { font: 400 2.2rem/1.1 Limelight, serif; color: #ffb92e; text-wrap: balance; } p { text-wrap: pretty; }
+a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 62px; border-radius: 14px; background: #ffb92e; color: #1d1733; font-weight: 700; font-size: 1.4rem; text-decoration: none; } a:focus-visible { outline: 3px solid #fff6e4; outline-offset: 3px; }
+small { font-size: 1.05rem; color: #f3c9b8; }
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></symbol>
-  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M8 5v14l11-7Z" fill="currentColor"/></symbol>
-  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
-  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-  <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14"/></symbol>
-  <symbol id="i-compartir" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5v9h14v-9h-1"/></symbol>
-</svg>
-<header id="arriba">
-  <h1>Lotería <span>fin de año</span></h1>
-  <div class="chicos"><button id="invitar" class="chico"><svg><use href="#i-compartir"/></svg>Compartir</button><button id="abre-ajustes" class="chico"><svg><use href="#i-ajustes"/></svg>Ajustes</button></div>
-  <nav role="tablist" aria-label="Partes de la lotería"><button role="tab" id="t-cantar" aria-controls="cantar" aria-selected="true">Cantar</button><button role="tab" id="t-mia" aria-controls="mia" aria-selected="false">Mi tabla</button><button role="tab" id="t-tablas" aria-controls="tablas" aria-selected="false">Imprimir</button></nav>
-</header>
-
-<main id="cantar" role="tabpanel" aria-labelledby="t-cantar">
-  <button id="carta" class="carta" aria-label="Oír otra vez la carta"><span class="foto"><img id="foto" alt="" width="500" height="625"><b id="numero" hidden></b></span><span id="nombre" aria-live="assertive"></span></button>
-  <div id="avance" aria-hidden="true"><i></i></div>
-  <p id="cuenta"></p>
-  <div class="inst-lados modos" id="modo-inicio" role="group" aria-label="Cómo se gana"><button type="button" data-modo="normal">Normal</button><button type="button" data-modo="llena">Tabla llena</button></div>
-  <div id="pasadas" aria-label="Las últimas que salieron"></div>
-  <div class="mandos">
-    <button id="corre" class="fuerte"><svg><use href="#i-inicio"/></svg><span>Iniciar</span></button>
-    <button id="ganaron" class="crema" hidden>¡Ya ganaron!</button>
-  </div>
-  <div class="abajo"><div class="pasos" data-espera><button data-menos aria-label="Menos tiempo">−</button><p><b></b> entre cartas</p><button data-mas aria-label="Más tiempo">+</button></div><button id="de-nuevo" class="enlace" hidden>Otra partida</button></div>
+<main>
+  <img src="cartas/dorso.svg?r=1" alt="" width="500" height="625">
+  <h1>¡La lotería se mudó!</h1>
+  <p>Ahora está junto con las demás loterías de Creativedition. Si ya jugabas en este celular, tu partida y tus tablas llegan solitas.</p>
+  <a id="ir" href="https://creativedition.github.io/loteriasm/findeanio/">Ir a la nueva lotería</a>
+  <small>Te va a pedir una palabra para entrar. Pídesela a quien te invitó.</small>
 </main>
-
-<main id="mia" role="tabpanel" aria-labelledby="t-mia" hidden>
-  <div id="cantando"><b></b><button id="c-corre" class="fuerte"><svg><use href="#i-inicio"/></svg><span></span></button><button id="c-ver">Ver</button></div>
-  <div id="mias">
-    <section class="una"><p class="mia-arriba"><span>Código <b id="mia-codigo"></b></span><span id="mia-van"></span><button id="grita-1" class="grita fuerte">¡Lotería!</button></p><div id="mia-tabla" class="mia-tabla"></div></section>
-    <section class="una" hidden><p class="mia-arriba"><span>Código <b id="mia-codigo2"></b></span><span id="mia-van2"></span><button id="grita-2" class="grita fuerte">¡Lotería!</button></p><div id="mia-tabla2" class="mia-tabla"></div></section>
-  </div>
-  <div class="mandos"><button id="grita" class="fuerte">¡Lotería!</button><button id="elegir-ficha" class="crema"><img id="mi-ficha" alt="" width="40" height="40">Cambiar ficha</button></div>
-  <div class="tres"><button id="quitar"></button><button id="otra-tabla"></button><button id="dos"></button></div>
-</main>
-
-<main id="tablas" role="tabpanel" aria-labelledby="t-tablas" hidden>
-  <section class="hoja">
-    <h2>Tablas para imprimir</h2>
-    <p>Dos tablas por hoja tamaño carta. Ninguna se repite.</p>
-    <div class="pasos grande" id="hojas"><button data-menos aria-label="Menos hojas">−</button><p><b></b><span></span></p><button data-mas aria-label="Más hojas">+</button></div>
-    <input id="cuantas" type="range" aria-label="Número de hojas">
-    <button id="generar" class="fuerte">Generar PDF</button>
-    <div id="haciendo" role="status" hidden><p>Armando tu PDF…</p><div class="barra"><i></i></div></div>
-    <p id="falla" role="alert" hidden></p>
-  </section>
-  <section class="hoja" id="listo" hidden>
-    <h2 id="listo-t"></h2>
-    <p id="listo-n"></p>
-    <div class="fila"><button id="bajar" class="fuerte"><svg><use href="#i-bajar"/></svg>Descargar PDF</button><button id="mandar" class="suave"><svg><use href="#i-compartir"/></svg>Compartir</button></div>
-    <ul class="consejo"><li>Imprime a color, en hoja carta y horizontal.</li><li>Corta por la línea punteada.</li></ul>
-    <div id="muestra" aria-label="Así sale la primera hoja"></div>
-  </section>
-</main>
-
-<footer>Creado por <b>Creativedition</b> y Navi</footer>
-
-<dialog id="premio" aria-labelledby="premio-t">
-  <button class="cerrar" data-cierra aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button>
-  <h2 id="premio-t">¡Lotería!</h2>
-  <p id="premio-n"></p>
-  <div class="fila" id="premio-ver"><button class="fuerte" data-ver="faltan" aria-expanded="false"></button><button class="suave" data-ver="salieron" aria-expanded="false"></button><button class="suave" data-ver="revisa" aria-expanded="false">Revisar la tabla ganadora</button></div>
-  <div id="ver-faltan" hidden></div><div id="ver-salieron" hidden></div>
-  <form id="ver-revisa" hidden><div class="inst-lados modos" role="group" aria-label="Cómo se gana"><button type="button" data-modo="normal">Normal</button><button type="button" data-modo="llena">Tabla llena</button></div><p>Si es impresa, escribe su clave y su número, como <b>K7P3 · 12</b>. Si es virtual, solo su código de 5 letras.</p><div class="campos"><label>Clave o código<input id="r-clave" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="next"></label><label id="r-num">Número<input id="r-numero" type="number" inputmode="numeric" min="1" max="100" enterkeyhint="go"></label><button class="fuerte">Revisar</button></div><p id="r-dice" role="status"></p><div id="r-gano" hidden><p id="r-pase" hidden>Número de ganador: <b></b> Dáselo para que lo escriba en su celular.</p><button type="button" id="r-presumir" class="fuerte"><svg><use href="#i-compartir"/></svg>Presumir que ganó</button></div><div id="r-tabla" class="tabla"></div></form>
-  <div class="fila final"><button id="seguir" class="suave">Seguir esta partida</button><button id="otra" class="suave">Empezar otra partida</button></div>
-</dialog>
-
-<dialog id="fichas" class="inst" aria-labelledby="fichas-t">
-  <h2 id="fichas-t">Elige tu ficha</h2>
-  <h3>Diseño</h3><div id="disenos"></div>
-  <h3>Color</h3><div id="colores"></div>
-  <div class="inst-acc"><button data-cierra class="fuerte">Listo</button></div>
-</dialog>
-
-<dialog id="grito" class="inst" aria-labelledby="grito-t">
-  <h2 id="grito-t" tabindex="-1" autofocus>¡Lotería!</h2>
-  <p>Dile tu código a quien canta, para que revise tu tabla.</p>
-  <p id="grito-codigo"></p>
-  <div id="grito-tabla" class="tabla"></div>
-  <form id="pase"><label for="pase-n">Cuando te digan que sí ganaste, escribe tu número de ganador para presumir.</label><div><input id="pase-n" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" enterkeyhint="go"><button class="suave">Abrir</button></div><p id="pase-dice" role="status"></p></form>
-  <div class="inst-acc"><button id="presumir" class="fuerte">Presumir que gané</button><button id="grito-revisar" class="fuerte">Revisar aquí</button><button data-cierra class="suave">Seguir jugando</button><button id="grito-otra" class="suave">Otra partida</button></div>
-</dialog>
-
-<dialog id="gane" class="inst" aria-labelledby="gane-t">
-  <h2 id="gane-t">Presume tu tabla</h2>
-  <p id="gane-dice" role="status"></p>
-  <img id="gane-foto" alt="Tu tabla con el letrero Gané la lotería" width="1080" height="1350" hidden>
-  <div class="inst-acc"><button id="gane-compartir" class="fuerte" disabled><svg><use href="#i-compartir"/></svg>Compartir</button><button id="gane-bajar" class="suave" disabled><svg><use href="#i-bajar"/></svg>Guardar</button><button data-cierra class="suave">Cerrar</button></div>
-</dialog>
-
-<dialog id="cantas" class="inst" aria-labelledby="cantas-t"><h3 id="cantas-t">¿Cantar las cartas en este celular? Con uno que cante alcanza para todos.</h3><div class="inst-acc"><button id="cantas-si" class="fuerte">Sí, iniciar</button><button data-cierra class="suave">No, solo juego</button></div></dialog>
-
-<dialog id="seguro" class="inst" aria-labelledby="seguro-t"><h3 id="seguro-t"></h3><div class="inst-acc"><button id="seguro-si" class="fuerte"></button><button data-cierra class="suave">No, dejarla así</button></div></dialog>
-
-<dialog id="ajustes" class="inst" aria-labelledby="ajustes-t">
-  <h2 id="ajustes-t">Ajustes</h2>
-  <h3>Tiempo entre cartas</h3>
-  <div class="pasos" data-espera><button data-menos aria-label="Menos tiempo">−</button><p><b></b> de silencio</p><button data-mas aria-label="Más tiempo">+</button></div>
-  <h3>Cómo se gana</h3>
-  <div class="inst-lados modos" role="group" aria-label="Cómo se gana"><button type="button" data-modo="normal">Normal</button><button type="button" data-modo="llena">Tabla llena</button></div>
-  <p class="inst-nota modo-nota"></p>
-  <h3>Voz</h3>
-  <div class="inst-lados" id="voces"><button data-voz="grabada">La de la app</button><button data-voz="celular">La de mi celular</button></div>
-  <p class="inst-nota" id="voz-nota"></p>
-  <button id="probar" class="suave">Probar la voz</button>
-  <h3 id="version"></h3>
-  <p id="hay-nueva" class="inst-nota" role="status"></p>
-  <p id="sin-red" class="inst-nota"></p>
-  <div class="inst-acc"><button id="actualizar" class="fuerte" hidden>Actualizar</button><button class="suave" data-instalar hidden>Instalar la app</button><button data-cierra class="suave">Cerrar</button></div>
-  <p class="inst-nota">La voz de la app está hecha por computadora.</p>
-</dialog>
-<div id="recado" role="status"></div>
-<noscript>Para jugar hay que tener JavaScript encendido.</noscript>
-<script>window.INSTALAR = { nombre: "Lotería fin de año", icono: "Lotería" };</script>
-<script defer src="js/instalar.js?v=19"></script>
-<script type="module" src="js/app.js?v=19"></script>
+<script>
+if (location.hash === "#mitabla") document.getElementById("ir").href += "#mitabla";
+if (navigator.serviceWorker) navigator.serviceWorker.register("./sw.js").catch(function () {});
+</script>
 </body>
 </html>
