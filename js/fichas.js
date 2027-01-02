@@ -1,5 +1,5 @@
 // Las fichas para apuntar: 12 diseños por 11 colores. Cada una es un dibujo de 100 x 100 hecho al momento.
-import { leer, guardar } from "./guardado.js?v=17";
+import { leer, guardar } from "./guardado.js?v=18";
 export const COLORES = { natural: ["Natural", ""], rojo: ["Rojo", "#d92b3a"], naranja: ["Naranja", "#f07f22"], amarillo: ["Amarillo", "#f6c62c"], verde: ["Verde", "#2f9d52"], turquesa: ["Turquesa", "#1fb0b4"], azul: ["Azul", "#2c62cf"], morado: ["Morado", "#7d3fc0"], rosa: ["Rosa", "#ee5f9b"], blanco: ["Blanco", "#eef0f4"], negro: ["Negro", "#34343f"] };
 const num = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mezcla = (a, b, t) => { const x = num(a), y = num(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
 const claro = (h) => { const [r, g, b] = num(h); return r * .299 + g * .587 + b * .114 > 165; };

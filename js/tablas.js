@@ -1,5 +1,5 @@
 // Arma las tablas. Con la misma clave (4 letras) salen siempre las mismas, así la app puede revisar una tabla ya impresa.
-import { CARTAS } from "./config.js?v=17";
+import { CARTAS } from "./config.js?v=18";
 const LETRAS = "ACDEFGHJKMNPRTUVWXY3479"; // sin las que se confunden: O 0, I 1 L, S 5, B 8, Z 2, Q 6
 export const TOPE = 100, IGUALES = 9; // dos tablas comparten a lo mucho 9 de sus 16 figuras
 

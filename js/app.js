@@ -1,10 +1,10 @@
-import { ESPERA, HOJAS, CARTAS, APP, nombre } from "./config.js?v=17";
-import { leer, guardar } from "./guardado.js?v=17";
-import { Partida } from "./partida.js?v=17";
-import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=17";
-import { hacerTablas, claveNueva, limpiaClave, claveBuena, codigoBueno, paseDe } from "./tablas.js?v=17";
-import { invitar, preparaInvitacion } from "./compartir.js?v=17";
-import { armarMiTabla, yaGano } from "./mitabla.js?v=17";
+import { ESPERA, HOJAS, CARTAS, APP, nombre, SALIDA } from "./config.js?v=18";
+import { leer, guardar } from "./guardado.js?v=18";
+import { Partida } from "./partida.js?v=18";
+import { decir, despertar, vozCelular, otraVez, preparar, RECURSO } from "./voz.js?v=18";
+import { hacerTablas, claveNueva, limpiaClave, claveBuena, codigoBueno, paseDe } from "./tablas.js?v=18";
+import { invitar, preparaInvitacion } from "./compartir.js?v=18";
+import { armarMiTabla, yaGano } from "./mitabla.js?v=18";
 
 const $ = (s) => document.querySelector(s), el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
 const dibujo = (n) => `cartas/${n || "dorso"}.svg${RECURSO}`, img = (n, alt = "") => el("img", { src: dibujo(n), alt, width: 500, height: 625, loading: "lazy", decoding: "async" });
@@ -23,19 +23,19 @@ const partida = new Partida(pintar); partida.muda = () => recado("No pude decirl
 function pintar() {
   const p = partida, n = p.carta, empezo = p.van > 0;
   if (n !== puesta) {
-    const i = $("#foto"), c = $("#carta"); i.src = dibujo(n); $("#numero").hidden = !n; $("#numero").textContent = n || ""; $("#nombre").textContent = n ? nombre(n) : "¡Corre y se va!";
+    const i = $("#foto"), c = $("#carta"); i.src = dibujo(n); $("#numero").hidden = !n; $("#numero").textContent = n || ""; $("#nombre").textContent = n ? nombre(n) : SALIDA;
     if (n && puesta >= 0) { c.classList.remove("entra"); void c.offsetWidth; c.classList.add("entra"); } puesta = n; if (p.orden[p.van]) new Image().src = dibujo(p.orden[p.van]);
     $("#pasadas").replaceChildren(...p.salieron.slice(0, -1).slice(-6).reverse().map((k) => img(k, nombre(k))));
   }
   $("#carta").disabled = !empezo; $("#carta").style.opacity = 1;
-  $("#cuenta").textContent = { lista: "54 cartas revueltas, listas para cantarse", canta: `Carta ${p.van} de 54`, espera: `Carta ${p.van} de 54`, pausa: `En pausa · carta ${p.van} de 54`, gano: `Ya ganaron · carta ${p.van} de 54`, fin: "Ya salieron las 54" }[p.fase] + (empezo && p.modo === "llena" ? " · tabla llena" : "");
+  $("#cuenta").textContent = { lista: "54 cartas revueltas, listas para cantarse", abre: "Ahí va la primera carta", canta: `Carta ${p.van} de 54`, espera: `Carta ${p.van} de 54`, pausa: `En pausa · carta ${p.van} de 54`, gano: `Ya ganaron · carta ${p.van} de 54`, fin: "Ya salieron las 54" }[p.fase] + (empezo && p.modo === "llena" ? " · tabla llena" : "");
   $("#modo-inicio").hidden = empezo; $("#pasadas").hidden = !empezo; document.querySelectorAll("[data-modo]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.modo === p.modo)); $(".modo-nota").textContent = p.modo === "llena" ? "Gana quien junte sus 16 cartas." : "Gana quien complete una línea, las 4 esquinas o un cuadrito de 4 en cualquier parte.";
   const b = $("#corre"), t = p.corre ? "Pausa" : empezo ? "Seguir" : "Iniciar"; b.hidden = p.fase === "fin"; b.querySelector("span").textContent = t; b.querySelector("use").setAttribute("href", p.corre ? "#i-pausa" : "#i-inicio");
   $("#ganaron").hidden = !empezo; $("#ganaron").textContent = p.fase === "gano" ? "Ver lo que faltó" : p.fase === "fin" ? "Ver las cartas" : "¡Ya ganaron!"; $("#de-nuevo").hidden = !empezo || p.corre;
   document.querySelectorAll("[data-espera]").forEach((q) => { q.querySelector("b").textContent = segundos(p.espera); q.querySelector("[data-menos]").disabled = p.espera <= ESPERA.min; q.querySelector("[data-mas]").disabled = p.espera >= ESPERA.max; });
   // quien canta también juega en este celular: puede iniciar, pausar y seguir desde Mi tabla. En los que nunca han cantado la barra va hasta abajo y pregunta antes
   if (p.corre && !canto) { canto = true; guardar("canto", true); } const arriba = canto || empezo; $("#cantando").classList.toggle("abajito", !arriba); $("#mia").classList.toggle("con-barra", arriba);
-  $("#cantando b").textContent = p.fase === "fin" ? "Ya salieron las 54" : n ? `${p.corre ? "" : "En pausa · "}${n}. ${nombre(n)}` : arriba ? "Lista para cantar" : "¿Este celular va a cantar?"; $("#c-corre").hidden = p.fase === "fin"; $("#c-corre span").textContent = t; $("#c-corre use").setAttribute("href", p.corre ? "#i-pausa" : "#i-inicio");
+  $("#cantando b").textContent = p.fase === "fin" ? "Ya salieron las 54" : n ? `${p.corre ? "" : "En pausa · "}${n}. ${nombre(n)}` : p.corre ? SALIDA : arriba ? "Lista para cantar" : "¿Este celular va a cantar?"; $("#c-corre").hidden = p.fase === "fin"; $("#c-corre span").textContent = t; $("#c-corre use").setAttribute("href", p.corre ? "#i-pausa" : "#i-inicio");
   despierta(); if (p.corre) requestAnimationFrame(barra); else ponBarra();
 }
 const ponBarra = () => { $("#avance i").style.transform = `scaleX(${partida.avance})`; }; let andando = false;
@@ -96,7 +96,7 @@ function verLote(l) { // enseña lo último que se armó
 async function armar(l) {
   if (hecho?.clave === l.clave && hecho.hojas === l.hojas) return hecho.archivo; if (trabajando) return null; trabajando = true; const b = ["#generar", "#bajar", "#mandar"].map($); b.forEach((x) => { x.disabled = true; }); $("#haciendo").hidden = false; $("#falla").hidden = true; const barra = $("#haciendo i"); barra.style.transform = "scaleX(.02)";
   try {
-    const { hacerPDF } = await import("./pdf.js?v=17"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
+    const { hacerPDF } = await import("./pdf.js?v=18"), t = hacerTablas(l.clave, l.hojas * 2); if (new Set(t.map((x) => [...x].sort((p, q) => p - q).join())).size !== t.length) throw new Error("tabla repetida");
     await Promise.all([...new Set(t.flat())].map((n) => pide(`impresion/${n}.jpg`)));
     const datos = await hacerPDF(t, l.clave, pide, (a) => { barra.style.transform = `scaleX(${a})`; }); hecho = { ...l, archivo: new File([datos], `Loteria-${l.clave}-${l.hojas * 2}-tablas.pdf`, { type: "application/pdf" }) }; return hecho.archivo;
   } catch (e) { console.warn(e); const f = $("#falla"); f.hidden = false; f.textContent = navigator.onLine === false ? "Sin internet no pude traer las figuras. Conéctate y vuelve a intentar." : "No se pudo armar el PDF. Vuelve a intentar."; return null; }
